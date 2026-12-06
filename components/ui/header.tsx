@@ -8,7 +8,7 @@ function Header() {
             <div className="container flex h-16 items-center justify-between">
                 <div className="flex items-center gap-2 ">
                     <img
-                        src="/images/logo.jpg"
+                        src="/images/logo.png"
                         alt="Logotipo Geoparque Caiuá"
                         className=" w-32 xl:ml-2 rounded"
                     />
