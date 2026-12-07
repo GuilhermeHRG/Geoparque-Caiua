@@ -9,9 +9,6 @@ function Sobre() {
       className="py-16 md:py-24 bg-stone-50 w-full flex flex-col items-center"
     >
       <div className="container px-4 md:px-6 flex flex-col items-center text-center">
-        <div className="inline-block rounded-lg bg-emerald-100 px-3 py-1 text-sm text-emerald-800 mb-4">
-          Patrimônio Geológico
-        </div>
         <h2 className="text-3xl font-bold tracking-tighter md:text-4xl text-emerald-900 mb-4">
           Sobre o Geoparque Caiuá
         </h2>
