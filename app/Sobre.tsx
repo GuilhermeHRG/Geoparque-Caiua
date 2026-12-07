@@ -42,12 +42,12 @@ function Sobre() {
             {
               icon: <Mountain className="h-8 w-8 text-emerald-600" />,
               title: 'Geossítios',
-              value: '12',
+              value: '4',
             },
             {
               icon: <Leaf className="h-8 w-8  text-emerald-600" />,
-              title: 'Espécies Endêmicas',
-              value: '50+',
+              title: 'Sítios de Geodiversidade',
+              value: '8',
             },
             {
               icon: <Users className="h-8 w-8 text-emerald-600" />,
