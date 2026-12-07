@@ -36,9 +36,6 @@ function Banner() {
           <h1 className="text-4xl md:text-5xl font-bold text-white">
             Bem‑vindo ao Geoparque Caiuá
           </h1>
-          <p className="mt-4 text-white max-w-2xl">
-            Explore as belezas naturais e culturais do Geoparque Caiuá.
-          </p>
           {/* <Button
             variant="outline"
             className="mt-6 bg-orange-600/80 text-orange-100 border-white/20 hover:text-white hover:bg-orange-600"
