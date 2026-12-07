@@ -14,9 +14,6 @@ export default function Education() {
     >
       <div className="container px-4 md:px-6 grid gap-10 lg:grid-cols-2 items-center">
         <div className="space-y-4">
-          <div className="inline-block rounded-lg bg-orange-600 px-3 py-1 text-sm text-orange-100">
-            Conservação
-          </div>
           <h2 className="text-3xl font-bold tracking-tighter md:text-4xl">
             Conservação e Pesquisa
           </h2>
