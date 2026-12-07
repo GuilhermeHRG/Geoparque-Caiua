@@ -62,9 +62,6 @@ export default function Activities() {
       <div className="max-w-6xl w-full px-4 md:px-6">
         {/* Heading */}
         <div className="text-center mb-12">
-          <span className="inline-block rounded-full bg-yellow-100 px-4 py-1 text-sm font-medium text-yellow-800 mb-4">
-            Atividades
-          </span>
           <h2 className="text-4xl font-bold text-yellow-900 mb-2">
             O que Fazer no Geoparque
           </h2>
