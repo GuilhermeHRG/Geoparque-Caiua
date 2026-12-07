@@ -28,9 +28,6 @@ function Gallery() {
       className="py-16 md:py-24 flex flex-col items-center justify-center"
     >
       <div className="container px-4 md:px-6 text-center">
-        <div className="inline-block rounded-lg bg-blue-100 px-3 py-1 text-sm text-blue-800 mb-4">
-          Galeria
-        </div>
         <h2 className="text-3xl font-bold tracking-tighter md:text-4xl text-blue-900 mb-8">
           Belezas do Geoparque
         </h2>
