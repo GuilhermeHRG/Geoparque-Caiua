@@ -1,6 +1,6 @@
 // app/Atractions.tsx
 import { Card, CardContent } from '@/components/ui/card'
-import { MapPin } from 'lucide-react'
+import { MapPin, Phone } from 'lucide-react'
 import Image from 'next/image'
 import React from 'react'
 
@@ -72,6 +72,7 @@ function Atractions() {
       ),
       image: '/images/museu-paleontologia.webp',
       mapUrl: 'https://maps.app.goo.gl/pkiEYa1cSnxFbdvZ6',
+      contactUrl: 'https://visite.museus.gov.br/instituicoes/museu-de-paleontologia-de-cruzeiro-do-oeste-alexandre-gustavo-dobruski/',
     },
     {
       title: 'Reserva Biológica dos Perobas',
@@ -116,7 +117,20 @@ function Atractions() {
                 </h3>
                 <p className="text-gray-600">{atracao.description}</p>
                 {atracao.mapUrl && (
-                  <div className="mt-auto flex justify-end pt-4">
+                  <div className="mt-auto flex flex-wrap justify-end gap-2 pt-4">
+                    {atracao.contactUrl && (
+                      <a
+                        href={atracao.contactUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Contato de ${atracao.title} (nova aba)`}
+                        title="Contato"
+                        className="inline-flex h-11 gap-1.5 px-3 text-sm font-medium items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-orange-800 transition-colors hover:bg-orange-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2"
+                      >
+                        <Phone className="h-5 w-5" aria-hidden="true" />
+                        Contato
+                      </a>
+                    )}
                     <a
                       href={atracao.mapUrl}
                       target="_blank"
