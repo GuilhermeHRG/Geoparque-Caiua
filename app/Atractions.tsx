@@ -31,6 +31,30 @@ function Atractions() {
         'Cachoeira de aproximadamente 4 metros de altura, com queda dividida em dois fluxos por um obstáculo central, cercada por basaltos maciços, vesiculares e amigdaloides, com cavidades preenchidas por minerais e óxidos de ferro.',
       image: '/images/cachoeira-tatara.webp',
     },
+    {
+      title: 'Cachoeira Fumagalli',
+      description:
+        'Cachoeira formada em arenitos quartzosos avermelhados da Formação Goio-Erê, com estratificações cruzadas que preservam registros de antigas dunas eólicas e ambientes úmidos interdunares.',
+      image: '/images/cachoeira-fumagali.webp',
+    },
+    {
+      title: 'Cachoeira São Luiz',
+      description:
+        'Cachoeira desenvolvida sobre basaltos maciços e vesiculares da Formação Paranapanema, cujas diferentes texturas evidenciam a origem vulcânica das rochas.',
+      image: '/images/cachoeira-sao-luis.webp',
+    },
+    {
+      title: 'Capela Bairro Cafeeiros',
+      description:
+        'Construída em 1953 no bairro Cafeeiros, a Capela da Imaculada Conceição preserva sua arquitetura em madeira e é patrimônio histórico de Cruzeiro do Oeste. Referência do turismo religioso, a capela recebe celebrações, quermesses e o Acampamento no Limite com Cristo.',
+      image: '/images/capela-dos-cafeeiros.webp',
+    },
+    {
+      title: 'Cascata do Pinhal',
+      description:
+        'Cachoeira de aproximadamente 18 metros de altura, formada sobre basaltos maciços e vesiculares da Formação Paranapanema, com fraturas preenchidas por arenito e estruturas que condicionam sua evolução.',
+      image: '/images/cachoeira-pinhal.webp',
+    },
   ]
 
   return (
