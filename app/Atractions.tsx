@@ -135,7 +135,7 @@ function Atractions() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Abrir localização de ${atracao.title} no Google Maps (nova aba)`}
-                      title="localização"
+                      title="Localização"
                       className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-orange-800 transition-colors hover:bg-orange-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2"
                     >
                       <MapPin className="h-5 w-5" aria-hidden="true" />
