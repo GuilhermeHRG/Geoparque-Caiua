@@ -11,25 +11,25 @@ function Atractions() {
       title: 'Afloramento Dunas do Passado',
       description:
         'Afloramento de arenitos com estruturas sedimentares que preservam registros de antigas dunas, áreas interdunares e episódios de acumulação de água em um antigo ambiente desértico.',
-      image: '/images/cachoeira.jpg',
+      image: '/images/afloramento-dunas-do-passado.webp',
     },
     {
       title: 'Apertados do Piquiri',
       description:
         'Trecho do Rio Piquiri que atravessa afloramentos de basalto, formando um estreitamento fluvial marcado por fraturas.',
-      image: '/images/geossitio.jpg',
+      image: '/images/Apertados-do-piquiri.webp',
     },
     {
       title: 'Cachoeira da Pedreira',
       description:
         'Cachoeira de aproximadamente 2 metros de altura, com poço represado e leito sedimentar, cercada por basaltos maciços e vesiculares da Formação Paranapanema, recobertos parcialmente por líquens.',
-      image: '/images/trilhadasaguas.jpg',
+      image: '/images/cachoeira-da-pedreira.webp',
     },
     {
       title: 'Cachoeira do Tatara',
       description:
         'Cachoeira de aproximadamente 4 metros de altura, com queda dividida em dois fluxos por um obstáculo central, cercada por basaltos maciços, vesiculares e amigdaloides, com cavidades preenchidas por minerais e óxidos de ferro.',
-      image: '/images/mirante.jpg',
+      image: '/images/cachoeira-tatara.webp',
     },
   ]
 
