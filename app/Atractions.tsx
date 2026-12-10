@@ -1,7 +1,6 @@
 // app/Atractions.tsx
-import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { ChevronRight } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import Image from 'next/image'
 import React from 'react'
 
@@ -18,6 +17,7 @@ function Atractions() {
       description:
         'Trecho do Rio Piquiri que atravessa afloramentos de basalto, formando um estreitamento fluvial marcado por fraturas.',
       image: '/images/Apertados-do-piquiri.webp',
+      mapUrl: 'https://maps.app.goo.gl/yziLkE7xUhQuxAjx5',
     },
     {
       title: 'Cachoeira da Pedreira',
@@ -100,8 +100,8 @@ function Atractions() {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {atracoes.map((atracao, i) => (
-            <Card key={i} className="overflow-hidden">
-              <div className="relative h-48 w-full">
+            <Card key={i} className="flex flex-col overflow-hidden">
+              <div className="relative h-48 w-full shrink-0">
                 <Image
                   src={atracao.image}
                   alt={atracao.title}
@@ -109,16 +109,25 @@ function Atractions() {
                   className="object-cover"
                 />
               </div>
-              <CardContent className="p-6">
+              <CardContent className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-bold text-orange-800 mb-2">
                   {atracao.title}
                 </h3>
                 <p className="text-gray-600">{atracao.description}</p>
-                <Button
-                  variant="link"
-                  className="p-0 h-auto mt-4 text-orange-600"
-                >
-                </Button>
+                {atracao.mapUrl && (
+                  <div className="mt-auto flex justify-end pt-4">
+                    <a
+                      href={atracao.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Abrir localização de ${atracao.title} no Google Maps (nova aba)`}
+                      title="Abrir no Google Maps"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-orange-800 transition-colors hover:bg-orange-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2"
+                    >
+                      <MapPin className="h-5 w-5" aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </CardContent>
             </Card>
           ))}
