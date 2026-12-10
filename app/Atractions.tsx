@@ -8,27 +8,27 @@ import React from 'react'
 function Atractions() {
   const atracoes = [
     {
-      title: 'Cânion do Rio Piquiri',
+      title: 'Afloramento Dunas do Passado',
       description:
-        'Formações rochosas esculpidas pelas águas do Rio Piquiri ao longo de milhões de anos.',
+        'Afloramento de arenitos com estruturas sedimentares que preservam registros de antigas dunas, áreas interdunares e episódios de acumulação de água em um antigo ambiente desértico.',
       image: '/images/cachoeira.jpg',
     },
     {
-      title: 'Registro Fossilizado',
+      title: 'Apertados do Piquiri',
       description:
-        'Fósseis de plantas e animais do período mesozóico preservados em arenitos do Grupo Caiuá.',
+        'Trecho do Rio Piquiri que atravessa afloramentos de basalto, formando um estreitamento fluvial marcado por fraturas.',
       image: '/images/geossitio.jpg',
     },
     {
-      title: 'Trilha das Águas',
+      title: 'Cachoeira da Pedreira',
       description:
-        'Caminhada guiada por cursos d’água que ilustram processos erosivos em ação.',
+        'Cachoeira de aproximadamente 2 metros de altura, com poço represado e leito sedimentar, cercada por basaltos maciços e vesiculares da Formação Paranapanema, recobertos parcialmente por líquens.',
       image: '/images/trilhadasaguas.jpg',
     },
     {
-      title: 'Mirante das Eras',
+      title: 'Cachoeira do Tatara',
       description:
-        'Ponto de observação com vista panorâmica das formações rochosas do Geoparque.',
+        'Cachoeira de aproximadamente 4 metros de altura, com queda dividida em dois fluxos por um obstáculo central, cercada por basaltos maciços, vesiculares e amigdaloides, com cavidades preenchidas por minerais e óxidos de ferro.',
       image: '/images/mirante.jpg',
     },
   ]
