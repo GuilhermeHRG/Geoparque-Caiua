@@ -55,6 +55,35 @@ function Atractions() {
         'Cachoeira de aproximadamente 18 metros de altura, formada sobre basaltos maciços e vesiculares da Formação Paranapanema, com fraturas preenchidas por arenito e estruturas que condicionam sua evolução.',
       image: '/images/cachoeira-pinhal.webp',
     },
+    {
+      title: 'Corredeira Pedro Lino',
+      description:
+        'Corredeira de aproximadamente 70 metros de largura, formada sobre basaltos maciços e vesiculares, com marmitas esculpidas pela abrasão da água e dos seixos e desnível controlado por estruturas geológicas.',
+      image: '/images/corredeira%20pedro%20lino.webp',
+    },
+    {
+      title: 'Museu de Paleontologia',
+      description: (
+        <>
+          No Museu de Paleontologia de Cruzeiro do Oeste, você pode ver fósseis como do pterossauro{' '}
+          <em>Caiuajara dobruskii</em> e do dinossauro <em>Vespersaurus paranaensis</em>, que viveram no
+          Cretáceo, entre 80 e 100 milhões de anos atrás.
+        </>
+      ),
+      image: '/images/museu-paleontologia.webp',
+    },
+    {
+      title: 'Reserva Biológica dos Perobas',
+      description:
+        'Árvores imponentes dão nome à Reserva Biológica das Perobas, entre Cianorte e Tuneiras do Oeste. São 8.716 hectares de Mata Atlântica que guardam um pedaço da paisagem original do Paraná.',
+      image: '/images/perobas.webp',
+    },
+    {
+      title: 'Salto Paiquerê',
+      description:
+        'Cachoeira de aproximadamente 20 metros de altura e 100 metros de largura, formada sobre basaltos do Grupo Serra Geral, com fraturas, juntas e marmitas resultantes da erosão fluvial.',
+      image: '/images/paiqueere.webp',
+    },
   ]
 
   return (
