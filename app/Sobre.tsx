@@ -13,9 +13,7 @@ function Sobre() {
           Sobre o Geoparque Caiuá
         </h2>
         <p className="max-w-2xl text-gray-700 mb-12">
-          Localizado nos municípios de Cruzeiro do Oeste, Tuneiras do Oeste,
-          Alto Piquiri e Mariluz, o Geoparque Caiuá é um
-          território dedicado à conservação de biodiversidade, que revelam a história geológica da região.
+          O Geoparque Caiuá abrange cachoeiras, fósseis e paisagens singulares do noroeste do Paraná, com o propósito de preservar esse patrimônio natural e promover a educação, a valorização territorial e o desenvolvimento do turismo na região.
         </p>
         <div className="w-full max-w-2xl aspect-video mb-12">
           <iframe
