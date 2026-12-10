@@ -71,6 +71,7 @@ function Atractions() {
         </>
       ),
       image: '/images/museu-paleontologia.webp',
+      mapUrl: 'https://maps.app.goo.gl/pkiEYa1cSnxFbdvZ6',
     },
     {
       title: 'Reserva Biológica dos Perobas',
