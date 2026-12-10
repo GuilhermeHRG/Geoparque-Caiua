@@ -125,10 +125,9 @@ function Atractions() {
                         rel="noopener noreferrer"
                         aria-label={`Contato de ${atracao.title} (nova aba)`}
                         title="Contato"
-                        className="inline-flex h-11 gap-1.5 px-3 text-sm font-medium items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-orange-800 transition-colors hover:bg-orange-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-orange-800 transition-colors hover:bg-orange-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2"
                       >
                         <Phone className="h-5 w-5" aria-hidden="true" />
-                        Contato
                       </a>
                     )}
                     <a
