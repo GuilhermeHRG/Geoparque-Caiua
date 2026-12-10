@@ -1,0 +1,50 @@
+export const size = { width: 96, height: 96 }
+export const contentType = 'image/png'
+
+// Símbolo do Geoparque Caiuá, recortado e centralizado em 96 × 96 px.
+const favicon = [
+  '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',
+].join('')
+
+export default function Icon() {
+  return new Response(new Uint8Array(Buffer.from(favicon, 'base64')), {
+    headers: { 'Content-Type': contentType },
+  })
+}
