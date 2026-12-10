@@ -13,7 +13,7 @@ function Sobre() {
           Sobre o Geoparque Caiuá
         </h2>
         <p className="max-w-2xl text-gray-700 mb-12">
-          O Geoparque Caiuá abrange cachoeiras, fósseis e paisagens singulares do noroeste do Paraná, com o propósito de preservar esse patrimônio natural e promover a educação, a valorização territorial e o desenvolvimento do turismo na região.
+          O território do Geoparque Caiuá reúne cachoeiras, fósseis e paisagens marcantes do noroeste do Paraná. Seu objetivo é conservar esse patrimônio e incentivar a educação e o turismo na região.
         </p>
         <div className="w-full max-w-2xl aspect-video mb-12">
           <iframe
