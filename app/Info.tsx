@@ -62,10 +62,24 @@ function VisitorInfo() {
   )
 }
 
-const destinations = [
+type CityGuide = {
+  city: string
+  places: {
+    name: string
+    rating: string
+    reviews: number
+    address?: string
+    source?: string
+    mapName?: string
+    placeId?: string
+    airbnb?: string
+  }[]
+}
+
+const lodging: CityGuide[] = [
   {
     city: 'Mariluz',
-    stays: [
+    places: [
       {
         name: 'Hotel Mariluz', rating: '4,1', reviews: 288,
         address: 'Avenida Marília, 1790, Centro',
@@ -75,7 +89,7 @@ const destinations = [
   },
   {
     city: 'Cruzeiro do Oeste',
-    stays: [
+    places: [
       {
         name: 'Hotel Londres', rating: '3,9', reviews: 191,
         address: 'Avenida Brasil, 1656, Centro',
@@ -95,7 +109,7 @@ const destinations = [
   },
   {
     city: 'Alto Piquiri',
-    stays: [
+    places: [
       {
         name: 'Hotel Frison', rating: '3,9', reviews: 279,
         address: 'Avenida Brasil, 1321, Centro',
@@ -110,7 +124,7 @@ const destinations = [
   },
   {
     city: 'Tuneiras do Oeste',
-    stays: [
+    places: [
       {
         name: 'Hotel Pouse Bem', rating: '5,0', reviews: 168,
         address: 'Rua Londrina, 353, Centro',
@@ -121,27 +135,156 @@ const destinations = [
   },
 ]
 
-function Lodging() {
+const dining: CityGuide[] = [
+  {
+    city: 'Mariluz',
+    places: [
+      {
+        name: 'Restaurante Plazza Beer', rating: '4,8', reviews: 119,
+        address: 'Avenida Marília, 1762, Centro',
+        source: 'https://www.waze.com/live-map/directions/br/pr/restaurante-plazza-beer%2C-restaurante-lanchonete-e-pizzaria?to=place.ChIJxZIv4HPp8pQRjSTQBrmdqZk',
+      },
+      {
+        name: 'London Café', rating: '4,8', reviews: 210,
+        address: 'Avenida Coronel Galdino de Almeida, 1169, Centro',
+        mapName: 'London Coffee',
+        source: 'https://www.tripadvisor.com.br/Restaurant_Review-g5420471-d27894324-Reviews-London_Cafe-Mariluz_State_of_Parana.html',
+      },
+      {
+        name: 'Kimassa Pastelaria', rating: '4,8', reviews: 63,
+        address: 'Avenida Marília, 1414',
+        source: 'https://restaurantguru.com/Pastelecia-Mariluz',
+      },
+      {
+        name: 'Tempero Brasileiro', rating: '4,6', reviews: 208,
+        address: 'Rua Marcelino Medeiros, 596, Centro',
+        mapName: 'Restaurante Tempero Brasileiro',
+        source: 'https://www.solutudo.com.br/empresas/pr/mariluz/restaurantes/listas/6-restaurantes-que-voce-deveria-conhecer-em-mariluz-pr',
+      },
+    ],
+  },
+  {
+    city: 'Cruzeiro do Oeste',
+    places: [
+      {
+        name: 'Restaurante Cruzeirão', rating: '4,8', reviews: 1032,
+        address: 'Rodovia PR-323, 4790, km 277',
+        mapName: 'Restaurante Cruzeirao',
+        source: 'https://restaurantespertodemim.com/e/restaurante-cruzeirao-atefnp/',
+      },
+      {
+        name: 'Fogão a Lenha', rating: '4,8', reviews: 1701,
+        address: 'Rodovia João Jorge Saad, 4356',
+        mapName: 'Churrascaria Fogao a Lenha',
+        source: 'https://guiafacil.com/site/churrascaria-fogao-a-lenha/cruzeiro-do-oeste/pr/88868525',
+      },
+      {
+        name: 'Pizzaria Lumio', rating: '4,8', reviews: 139,
+        address: 'Avenida Palmas, 93, Jardim da Luz',
+        source: 'https://www.solutudo.com.br/empresas/pr/cruzeiro-oeste/panificadoras-e-padarias/l-castanha-de-oliveira-queiroz-pizzaria-15136679',
+      },
+      {
+        name: 'Restaurante Canaã', rating: '4,2', reviews: 570,
+        address: 'Avenida São Paulo, 910, Centro',
+        mapName: 'Restaurante Canaa',
+        source: 'https://www.solutudo.com.br/empresas/pr/cruzeiro-oeste/restaurantes/restaurante-canaa-10810608',
+      },
+      {
+        name: "Vila L'Amour Cafeteria e Restaurante", rating: '4,6', reviews: 13,
+        address: 'Rua João Ormindo de Resende, 394, Centro',
+        mapName: 'Vila LAmour Cafeteria',
+        source: 'https://www.solutudo.com.br/empresas/pr/cruzeiro-oeste/restaurantes/vila-l-amour-cafeteria-e-restaurante-34649769',
+      },
+      {
+        name: 'Panificadora Real', rating: '4,4', reviews: 315,
+        address: 'Avenida Paraná, 1389, Jardim da Luz',
+        source: 'https://www.solutudo.com.br/empresas/pr/cruzeiro-oeste/panificadoras-e-padarias/panificadora-real-16157142',
+      },
+    ],
+  },
+  {
+    city: 'Alto Piquiri',
+    places: [
+      {
+        name: 'Lanchonete e Choperia Tropical', rating: '4,8', reviews: 135,
+        address: 'Avenida Brasil, 1797, Centro',
+        source: 'https://restaurantguru.com/Lanchonete-E-Choperia-Tropical-Brazil',
+      },
+      {
+        name: 'Pizzaria Empório dos Sabores', rating: '4,8', reviews: 129,
+        address: 'Avenida Brasil, 2113, Centro',
+        mapName: 'Pizzaria Emporio dos Sabores',
+        placeId: 'ChIJRwmkps8h85QRJuVGiNHgsSI',
+        source: 'https://cardapio.menu/restaurants/alto-piquiri/emporio-dos-sabores-9',
+      },
+      {
+        name: 'Panificadora e Confeitaria Kipão', rating: '4,8', reviews: 98,
+        address: 'Avenida Brasil, 1468',
+        mapName: 'Panificadora Kipao',
+        placeId: 'ChIJFc66G88h85QRqfZjcEfGk0A',
+        source: 'https://guiafacil.com/site/panificadora-e-confeitaria-kipao/alto-piquiri/pr/89152830',
+      },
+      {
+        name: 'Celeiro Choperia', rating: '4,8', reviews: 27,
+        address: 'Rua Tupã, Jardim Madri, área de chácaras',
+        source: 'https://restaurantguru.com/Celeiro-Choperia-Alto-Piquiri',
+      },
+    ],
+  },
+  {
+    city: 'Tuneiras do Oeste',
+    places: [
+      {
+        name: 'Restaurante Tio Pancinha', rating: '4,8', reviews: 79,
+        address: 'Avenida Arthur Thomas, 272, Centro',
+        placeId: 'ChIJw7AhkL298pQRxxQYBZj7QHs',
+        source: 'https://www.econodata.com.br/consulta-empresa/27740809000106-sergio-roberto-marques-restaurante',
+      },
+      {
+        name: 'Pesque-Pague Tunas', rating: '3,6', reviews: 18,
+        address: 'Rodovia BR-487, zona rural',
+        mapName: 'Pesque Pague Tunas',
+        placeId: 'ChIJQ9fDocu98pQRAhYfNcpfGfI',
+        source: 'https://www.viajandar.com.br/estabelecimentos/tuneiras-do-oeste/PR/tunas-pesque-e-pague-14013919000124',
+      },
+      {
+        name: 'Hamburgueria Os Manos', rating: '3,0', reviews: 18,
+        address: 'Avenida Rio de Janeiro, 78, Centro (localização comercial)',
+        placeId: 'ChIJ1ahg5Ge98pQRst40Uk_fiOM',
+      },
+    ],
+  },
+]
+
+type DirectoryProps = {
+  id: string
+  title: string
+  subtitle: string
+  destinations: CityGuide[]
+}
+
+function Directory({ id, title, subtitle, destinations }: DirectoryProps) {
   return (
-    <section id="onde-dormir" aria-labelledby="lodging-title" className="scroll-mt-16 bg-white px-4 py-16 text-slate-900 md:py-20">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 bg-white px-4 py-16 text-slate-900 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <h2 id="lodging-title" className="text-center text-3xl font-bold tracking-tight text-orange-800 md:text-4xl">
-          Onde dormir?
+        <h2 id={`${id}-title`} className="text-center text-3xl font-bold tracking-tight text-orange-800 md:text-4xl">
+          {title}
         </h2>
-        <p className="mb-9 mt-2 text-center text-lg">Hospedagens para sua visita ao território</p>
+        <p className="mb-9 mt-2 text-center text-lg">{subtitle}</p>
         <div className="grid gap-5 lg:grid-cols-2">
-          {destinations.map(({ city, stays }) => (
+          {destinations.map(({ city, places }) => (
             <article key={city} className="rounded-2xl border border-stone-200 bg-stone-50/50 p-3 shadow-sm sm:p-5">
               <h3 className="mb-4 flex items-center gap-2 text-lg font-bold uppercase text-orange-800 sm:text-xl">
                 <MapPin aria-hidden="true" className="size-6 shrink-0 text-orange-600" />
                 {city}
               </h3>
               <ul className="space-y-3">
-                {stays.map((stay) => {
-                  const { name, rating, reviews } = stay
-                  const query = new URLSearchParams({ api: '1', query: `${name} ${city} PR` })
-                  const url = 'airbnb' in stay ? stay.airbnb : `https://www.google.com/maps/search/?${query}`
-                  const action = 'airbnb' in stay ? 'Ver no Airbnb' : 'Pesquisar no Google Maps'
+                {places.map((place) => {
+                  const { name, rating, reviews } = place
+                  const query = new URLSearchParams({ api: '1', query: `${place.mapName ?? name} ${city} PR` })
+                  if (place.placeId) query.set('query_place_id', place.placeId)
+                  const url = place.airbnb ?? `https://www.google.com/maps/search/?${query}`
+                  const action = place.airbnb ? 'Ver no Airbnb' : 'Pesquisar no Google Maps'
                   const label = `${action} — ${name}, ${city}`
 
                   return (
@@ -152,15 +295,15 @@ function Lodging() {
                           <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm">
                             <Star aria-hidden="true" className="size-4 fill-orange-500 text-orange-500" />
                             <strong className="text-orange-700">{rating}/5</strong>
-                            <span className="text-xs text-slate-600">({reviews} avaliações)</span>
+                            <span className="text-xs text-slate-600">({reviews.toLocaleString('pt-BR')} avaliações)</span>
                           </span>
                         </div>
                         <p className="mt-1 text-sm leading-5 text-slate-600">
-                          {'source' in stay ? (
-                            <a href={stay.source} target="_blank" rel="noopener noreferrer" className="hover:underline" title="Consultar fonte do endereço">
-                              {stay.address}
+                          {place.source ? (
+                            <a href={place.source} target="_blank" rel="noopener noreferrer" className="hover:underline" title="Consultar fonte do endereço">
+                              {place.address}
                             </a>
-                          ) : 'airbnb' in stay ? stay.address : (
+                          ) : place.address ?? (
                             <span className="font-medium text-amber-800">Localização não confirmada neste município.</span>
                           )}
                         </p>
@@ -191,7 +334,18 @@ export default function Info() {
   return (
     <>
       <VisitorInfo />
-      <Lodging />
+      <Directory
+        id="onde-dormir"
+        title="Onde dormir?"
+        subtitle="Hospedagens para sua visita ao território"
+        destinations={lodging}
+      />
+      <Directory
+        id="onde-comer"
+        title="Onde comer?"
+        subtitle="Sabores para descobrir pelo território"
+        destinations={dining}
+      />
     </>
   )
 }
