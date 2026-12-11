@@ -9,12 +9,12 @@ export function MobileMenu() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden">
+        <Button variant="ghost" size="icon" className="lg:hidden">
           <Menu className="h-5 w-5" />
           <span className="sr-only">Abrir menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="flex flex-col">
+      <SheetContent side="left" className="flex flex-col overflow-y-auto">
         <div className="flex flex-col space-y-4 mt-8">
         <a href="#sobre" className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors">
                         Sobre
@@ -57,6 +57,14 @@ export function MobileMenu() {
                     >
                         Visitar
                     </a>
+                    <SheetClose asChild>
+                        <a
+                            href="#onde-dormir"
+                            className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
+                        >
+                            Onde dormir?
+                        </a>
+                    </SheetClose>
         </div>
         
       </SheetContent>
