@@ -14,7 +14,7 @@ function Header() {
                     />
                     <span className="text-xl font-bold text-orange-800">Geoparque Caiuá</span>
                 </div>
-                <nav className="hidden md:flex items-center space-x-6">
+                <nav className="hidden lg:flex items-center whitespace-nowrap space-x-4 xl:space-x-6">
                     <a href="#sobre" className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors">
                         Sobre
                     </a>
@@ -55,6 +55,12 @@ function Header() {
                         className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
                     >
                         Visitar
+                    </a>
+                    <a
+                        href="#onde-dormir"
+                        className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
+                    >
+                        Onde dormir?
                     </a>
                 </nav>
                 <MobileMenu />
