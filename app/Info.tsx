@@ -78,12 +78,17 @@ type CityGuide = {
 
 const lodging: CityGuide[] = [
   {
-    city: 'Mariluz',
+    city: 'Alto Piquiri',
     places: [
       {
-        name: 'Hotel Mariluz', rating: '4,1', reviews: 288,
-        address: 'Avenida Marília, 1790, Centro',
-        source: 'https://www.tripadvisor.com.br/Hotel_Review-g5420471-d8080819-Reviews-Hotel_Mariluz-Mariluz_State_of_Parana.html',
+        name: 'Hotel Frison', rating: '3,9', reviews: 279,
+        address: 'Avenida Brasil, 1321, Centro',
+        source: 'https://www.solutudo.com.br/empresas/pr/at-piquiri/diversos/hotel-frison-22193372',
+      },
+      {
+        name: 'Pousada Monteiro', rating: '5,0', reviews: 3,
+        address: 'Próxima à Praça Ney Braga, a cerca de 100 m do Santuário São José.',
+        airbnb: 'https://www.airbnb.com.br/rooms/1369568468001934725',
       },
     ],
   },
@@ -108,17 +113,12 @@ const lodging: CityGuide[] = [
     ],
   },
   {
-    city: 'Alto Piquiri',
+    city: 'Mariluz',
     places: [
       {
-        name: 'Hotel Frison', rating: '3,9', reviews: 279,
-        address: 'Avenida Brasil, 1321, Centro',
-        source: 'https://www.solutudo.com.br/empresas/pr/at-piquiri/diversos/hotel-frison-22193372',
-      },
-      {
-        name: 'Pousada Monteiro', rating: '5,0', reviews: 3,
-        address: 'Próxima à Praça Ney Braga, a cerca de 100 m do Santuário São José.',
-        airbnb: 'https://www.airbnb.com.br/rooms/1369568468001934725',
+        name: 'Hotel Mariluz', rating: '4,1', reviews: 288,
+        address: 'Avenida Marília, 1790, Centro',
+        source: 'https://www.tripadvisor.com.br/Hotel_Review-g5420471-d8080819-Reviews-Hotel_Mariluz-Mariluz_State_of_Parana.html',
       },
     ],
   },
@@ -137,29 +137,31 @@ const lodging: CityGuide[] = [
 
 const dining: CityGuide[] = [
   {
-    city: 'Mariluz',
+    city: 'Alto Piquiri',
     places: [
       {
-        name: 'Restaurante Plazza Beer', rating: '4,8', reviews: 119,
-        address: 'Avenida Marília, 1762, Centro',
-        source: 'https://www.waze.com/live-map/directions/br/pr/restaurante-plazza-beer%2C-restaurante-lanchonete-e-pizzaria?to=place.ChIJxZIv4HPp8pQRjSTQBrmdqZk',
+        name: 'Lanchonete e Choperia Tropical', rating: '4,8', reviews: 135,
+        address: 'Avenida Brasil, 1797, Centro',
+        source: 'https://restaurantguru.com/Lanchonete-E-Choperia-Tropical-Brazil',
       },
       {
-        name: 'London Café', rating: '4,8', reviews: 210,
-        address: 'Avenida Coronel Galdino de Almeida, 1169, Centro',
-        mapName: 'London Coffee',
-        source: 'https://www.tripadvisor.com.br/Restaurant_Review-g5420471-d27894324-Reviews-London_Cafe-Mariluz_State_of_Parana.html',
+        name: 'Pizzaria Empório dos Sabores', rating: '4,8', reviews: 129,
+        address: 'Avenida Brasil, 2113, Centro',
+        mapName: 'Pizzaria Emporio dos Sabores',
+        placeId: 'ChIJRwmkps8h85QRJuVGiNHgsSI',
+        source: 'https://cardapio.menu/restaurants/alto-piquiri/emporio-dos-sabores-9',
       },
       {
-        name: 'Kimassa Pastelaria', rating: '4,8', reviews: 63,
-        address: 'Avenida Marília, 1414',
-        source: 'https://restaurantguru.com/Pastelecia-Mariluz',
+        name: 'Panificadora e Confeitaria Kipão', rating: '4,8', reviews: 98,
+        address: 'Avenida Brasil, 1468',
+        mapName: 'Panificadora Kipao',
+        placeId: 'ChIJFc66G88h85QRqfZjcEfGk0A',
+        source: 'https://guiafacil.com/site/panificadora-e-confeitaria-kipao/alto-piquiri/pr/89152830',
       },
       {
-        name: 'Tempero Brasileiro', rating: '4,6', reviews: 208,
-        address: 'Rua Marcelino Medeiros, 596, Centro',
-        mapName: 'Restaurante Tempero Brasileiro',
-        source: 'https://www.solutudo.com.br/empresas/pr/mariluz/restaurantes/listas/6-restaurantes-que-voce-deveria-conhecer-em-mariluz-pr',
+        name: 'Celeiro Choperia', rating: '4,8', reviews: 27,
+        address: 'Rua Tupã, Jardim Madri, área de chácaras',
+        source: 'https://restaurantguru.com/Celeiro-Choperia-Alto-Piquiri',
       },
     ],
   },
@@ -203,31 +205,29 @@ const dining: CityGuide[] = [
     ],
   },
   {
-    city: 'Alto Piquiri',
+    city: 'Mariluz',
     places: [
       {
-        name: 'Lanchonete e Choperia Tropical', rating: '4,8', reviews: 135,
-        address: 'Avenida Brasil, 1797, Centro',
-        source: 'https://restaurantguru.com/Lanchonete-E-Choperia-Tropical-Brazil',
+        name: 'Restaurante Plazza Beer', rating: '4,8', reviews: 119,
+        address: 'Avenida Marília, 1762, Centro',
+        source: 'https://www.waze.com/live-map/directions/br/pr/restaurante-plazza-beer%2C-restaurante-lanchonete-e-pizzaria?to=place.ChIJxZIv4HPp8pQRjSTQBrmdqZk',
       },
       {
-        name: 'Pizzaria Empório dos Sabores', rating: '4,8', reviews: 129,
-        address: 'Avenida Brasil, 2113, Centro',
-        mapName: 'Pizzaria Emporio dos Sabores',
-        placeId: 'ChIJRwmkps8h85QRJuVGiNHgsSI',
-        source: 'https://cardapio.menu/restaurants/alto-piquiri/emporio-dos-sabores-9',
+        name: 'London Café', rating: '4,8', reviews: 210,
+        address: 'Avenida Coronel Galdino de Almeida, 1169, Centro',
+        mapName: 'London Coffee',
+        source: 'https://www.tripadvisor.com.br/Restaurant_Review-g5420471-d27894324-Reviews-London_Cafe-Mariluz_State_of_Parana.html',
       },
       {
-        name: 'Panificadora e Confeitaria Kipão', rating: '4,8', reviews: 98,
-        address: 'Avenida Brasil, 1468',
-        mapName: 'Panificadora Kipao',
-        placeId: 'ChIJFc66G88h85QRqfZjcEfGk0A',
-        source: 'https://guiafacil.com/site/panificadora-e-confeitaria-kipao/alto-piquiri/pr/89152830',
+        name: 'Kimassa Pastelaria', rating: '4,8', reviews: 63,
+        address: 'Avenida Marília, 1414',
+        source: 'https://restaurantguru.com/Pastelecia-Mariluz',
       },
       {
-        name: 'Celeiro Choperia', rating: '4,8', reviews: 27,
-        address: 'Rua Tupã, Jardim Madri, área de chácaras',
-        source: 'https://restaurantguru.com/Celeiro-Choperia-Alto-Piquiri',
+        name: 'Tempero Brasileiro', rating: '4,6', reviews: 208,
+        address: 'Rua Marcelino Medeiros, 596, Centro',
+        mapName: 'Restaurante Tempero Brasileiro',
+        source: 'https://www.solutudo.com.br/empresas/pr/mariluz/restaurantes/listas/6-restaurantes-que-voce-deveria-conhecer-em-mariluz-pr',
       },
     ],
   },
