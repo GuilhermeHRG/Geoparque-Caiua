@@ -261,7 +261,11 @@ const shops: CityGuide[] = [
   {
     city: 'Cruzeiro do Oeste',
     places: [
-      { name: 'Dino Store', mapUrl: 'https://maps.app.goo.gl/aBXZ7ELMo5dczgRx6' },
+      {
+        name: 'Dino Store',
+        address: 'Rua Peabirú, 176, Centro',
+        mapUrl: 'https://maps.app.goo.gl/aBXZ7ELMo5dczgRx6',
+      },
     ],
   },
 ]
@@ -281,9 +285,9 @@ function Directory({ id, title, subtitle, destinations }: DirectoryProps) {
           {title}
         </h2>
         {subtitle && <p className="mt-2 text-center text-lg">{subtitle}</p>}
-        <div className="mt-9 grid gap-5 lg:grid-cols-2">
+        <div className="mt-9 grid gap-5 lg:grid-cols-4">
           {destinations.map(({ city, places }) => (
-            <article key={city} className="rounded-2xl border border-stone-200 bg-stone-50/50 p-3 shadow-sm sm:p-5">
+            <article key={city} className="rounded-2xl border border-stone-200 bg-stone-50/50 p-3 shadow-sm sm:p-5 lg:col-span-2 lg:only:col-start-2">
               <h3 className="mb-4 flex items-center gap-2 text-lg font-bold uppercase text-orange-800 sm:text-xl">
                 <MapPin aria-hidden="true" className="size-6 shrink-0 text-orange-600" />
                 {city}
@@ -302,7 +306,7 @@ function Directory({ id, title, subtitle, destinations }: DirectoryProps) {
                     <li key={name} className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                          <h4 className="font-bold">{name}</h4>
+                          <h4 className="text-base font-bold leading-6">{name}</h4>
                           {rating && reviews !== undefined && (
                             <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm">
                               <Star aria-hidden="true" className="size-4 fill-orange-500 text-orange-500" />
