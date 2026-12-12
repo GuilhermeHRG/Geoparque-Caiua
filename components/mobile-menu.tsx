@@ -45,12 +45,6 @@ export function MobileMenu() {
                     >
                         Equipe
                     </a>
-                    <a
-                        href="#visitar"
-                        className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
-                    >
-                        Visitar
-                    </a>
                     <SheetClose asChild>
                         <a
                             href="#onde-dormir"
