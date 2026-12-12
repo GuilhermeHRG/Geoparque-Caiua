@@ -77,10 +77,12 @@ const lodgingRightColumn: CityGuide[] = [
       },
       {
         name: 'Hotel Malybu', rating: '4,7', reviews: 94,
+        address: 'Rua Edvino Koterba, 48, Centro',
         mapUrl: 'https://maps.app.goo.gl/vBoo1CzDdr2ugWaH8',
       },
       {
         name: 'Hotel Veneza', rating: '4,5', reviews: 85,
+        address: 'Rodovia PR-323, km 277, 4870, Suburbano',
         mapUrl: 'https://maps.app.goo.gl/Td8Z1fpQwBNwtkVdA',
       },
       {
@@ -90,6 +92,7 @@ const lodgingRightColumn: CityGuide[] = [
       },
       {
         name: 'Solar Hotel', rating: '3,9', reviews: 171,
+        address: 'Rodovia PR-323, s/n, Suburbano',
         mapUrl: 'https://maps.app.goo.gl/711x3nDZutszfTNz8',
       },
     ],
