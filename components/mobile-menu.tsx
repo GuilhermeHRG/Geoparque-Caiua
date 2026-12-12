@@ -73,6 +73,14 @@ export function MobileMenu() {
                             Onde comer?
                         </a>
                     </SheetClose>
+                    <SheetClose asChild>
+                        <a
+                            href="#lojas"
+                            className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
+                        >
+                            Lojas
+                        </a>
+                    </SheetClose>
         </div>
         
       </SheetContent>
