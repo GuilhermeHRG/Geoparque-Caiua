@@ -66,8 +66,9 @@ type CityGuide = {
   city: string
   places: {
     name: string
-    rating: string
-    reviews: number
+    rating?: string
+    reviews?: number
+    mapUrl?: string
     address?: string
     source?: string
     mapName?: string
@@ -256,10 +257,19 @@ const dining: CityGuide[] = [
   },
 ]
 
+const shops: CityGuide[] = [
+  {
+    city: 'Cruzeiro do Oeste',
+    places: [
+      { name: 'Dino Store', mapUrl: 'https://maps.app.goo.gl/aBXZ7ELMo5dczgRx6' },
+    ],
+  },
+]
+
 type DirectoryProps = {
   id: string
   title: string
-  subtitle: string
+  subtitle?: string
   destinations: CityGuide[]
 }
 
@@ -270,8 +280,8 @@ function Directory({ id, title, subtitle, destinations }: DirectoryProps) {
         <h2 id={`${id}-title`} className="text-center text-3xl font-bold tracking-tight text-orange-800 md:text-4xl">
           {title}
         </h2>
-        <p className="mb-9 mt-2 text-center text-lg">{subtitle}</p>
-        <div className="grid gap-5 lg:grid-cols-2">
+        {subtitle && <p className="mt-2 text-center text-lg">{subtitle}</p>}
+        <div className="mt-9 grid gap-5 lg:grid-cols-2">
           {destinations.map(({ city, places }) => (
             <article key={city} className="rounded-2xl border border-stone-200 bg-stone-50/50 p-3 shadow-sm sm:p-5">
               <h3 className="mb-4 flex items-center gap-2 text-lg font-bold uppercase text-orange-800 sm:text-xl">
@@ -283,8 +293,9 @@ function Directory({ id, title, subtitle, destinations }: DirectoryProps) {
                   const { name, rating, reviews } = place
                   const query = new URLSearchParams({ api: '1', query: `${place.mapName ?? name} ${city} PR` })
                   if (place.placeId) query.set('query_place_id', place.placeId)
-                  const url = place.airbnb ?? `https://www.google.com/maps/search/?${query}`
-                  const action = place.airbnb ? 'Ver no Airbnb' : 'Pesquisar no Google Maps'
+                  const url = place.airbnb ?? place.mapUrl ?? `https://www.google.com/maps/search/?${query}`
+                  const mapAction = place.mapUrl ? 'Ver no Google Maps' : 'Pesquisar no Google Maps'
+                  const action = place.airbnb ? 'Ver no Airbnb' : mapAction
                   const label = `${action} — ${name}, ${city}`
 
                   return (
@@ -292,21 +303,25 @@ function Directory({ id, title, subtitle, destinations }: DirectoryProps) {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                           <h4 className="font-bold">{name}</h4>
-                          <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm">
-                            <Star aria-hidden="true" className="size-4 fill-orange-500 text-orange-500" />
-                            <strong className="text-orange-700">{rating}/5</strong>
-                            <span className="text-xs text-slate-600">({reviews.toLocaleString('pt-BR')} avaliações)</span>
-                          </span>
-                        </div>
-                        <p className="mt-1 text-sm leading-5 text-slate-600">
-                          {place.source ? (
-                            <a href={place.source} target="_blank" rel="noopener noreferrer" className="hover:underline" title="Consultar fonte do endereço">
-                              {place.address}
-                            </a>
-                          ) : place.address ?? (
-                            <span className="font-medium text-amber-800">Localização não confirmada neste município.</span>
+                          {rating && reviews !== undefined && (
+                            <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm">
+                              <Star aria-hidden="true" className="size-4 fill-orange-500 text-orange-500" />
+                              <strong className="text-orange-700">{rating}/5</strong>
+                              <span className="text-xs text-slate-600">({reviews.toLocaleString('pt-BR')} avaliações)</span>
+                            </span>
                           )}
-                        </p>
+                        </div>
+                        {(place.address || !place.mapUrl) && (
+                          <p className="mt-1 text-sm leading-5 text-slate-600">
+                            {place.source ? (
+                              <a href={place.source} target="_blank" rel="noopener noreferrer" className="hover:underline" title="Consultar fonte do endereço">
+                                {place.address}
+                              </a>
+                            ) : place.address ?? (
+                              <span className="font-medium text-amber-800">Localização não confirmada neste município.</span>
+                            )}
+                          </p>
+                        )}
                       </div>
                       <a
                         href={url}
@@ -346,6 +361,7 @@ export default function Info() {
         subtitle="Sabores para descobrir pelo território"
         destinations={dining}
       />
+      <Directory id="lojas" title="Lojas" destinations={shops} />
     </>
   )
 }
