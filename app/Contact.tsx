@@ -24,14 +24,11 @@ export default function Contact() {
       className="py-20 md:py-28 bg-white flex justify-center "
     >
       <div className="w-full max-w-[92%]  px-4 md:px-6 text-center border border-gray-200 shadow-lg rounded-lg p-6">
-        <span className="inline-block px-4 py-1 bg-emerald-100 text-emerald-800 rounded-full text-sm font-medium mb-4">
-          Fale Conosco
-        </span>
         <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-2">
           Entre em Contato
         </h2>
         <p className="text-gray-600 mb-8">
-          Tem dúvidas, sugestões ou quer agendar uma visita guiada? Fale conosco pelos canais abaixo.
+          Tem dúvidas, sugestões ou comentários? Fale conosco pelos canais abaixo.
         </p>
 
         <div className="space-y-6 text-left">
