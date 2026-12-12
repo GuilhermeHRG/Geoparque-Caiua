@@ -1,6 +1,6 @@
 // app/Contact.tsx
 import React from 'react'
-import { Phone, Mail, MapPin, Facebook, Instagram, Twitter } from 'lucide-react'
+import { Phone, Mail, MapPin } from 'lucide-react'
 
 export default function Contact() {
   const contactMethods = [
@@ -38,24 +38,6 @@ export default function Contact() {
               <span className="text-gray-700">{m.label}</span>
             </div>
           ))}
-        </div>
-
-        <div className="flex justify-center gap-6 mt-8">
-          <a
-            href="https://www.facebook.com/profile.php?id=61551064623617"
-            aria-label="Facebook"
-            className="text-gray-600 hover:text-emerald-600 transition-colors"
-          >
-            <Facebook className="h-6 w-6" />
-          </a>
-          <a
-            href="https://instagram.com/geoparquecaiua"
-            aria-label="Instagram"
-            className="text-gray-600 hover:text-emerald-600 transition-colors"
-          >
-            <Instagram className="h-6 w-6" />
-          </a>
-         
         </div>
       </div>
     </section>
