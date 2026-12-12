@@ -305,7 +305,10 @@ export default function Info() {
         subtitle="Sabores para descobrir pelo território"
         destinations={dining}
       />
-      <Directory id="lojas" title="Lojas" destinations={shops} />
     </>
   )
+}
+
+export function Shops() {
+  return <Directory id="lojas" title="Lojas" destinations={shops} />
 }
