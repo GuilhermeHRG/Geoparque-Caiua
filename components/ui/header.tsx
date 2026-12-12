@@ -68,6 +68,12 @@ function Header() {
                     >
                         Onde comer?
                     </a>
+                    <a
+                        href="#lojas"
+                        className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
+                    >
+                        Lojas
+                    </a>
                 </nav>
                 <MobileMenu />
             </div>
