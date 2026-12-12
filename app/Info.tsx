@@ -13,7 +13,6 @@ type CityGuide = {
     address?: string
     source?: string
     mapName?: string
-    municipality?: string
     placeId?: string
     airbnb?: string
   }[]
@@ -27,12 +26,6 @@ const lodging: CityGuide[] = [
         name: 'Hotel Frison', rating: '3,9', reviews: 279,
         address: 'Avenida Brasil, 1321, Centro',
         source: 'https://www.solutudo.com.br/empresas/pr/at-piquiri/diversos/hotel-frison-22193372',
-      },
-      {
-        name: 'Maxsula Hotel', rating: '4,1', reviews: 100,
-        address: 'Avenida Paraná, Perobal – PR',
-        municipality: 'Perobal',
-        mapUrl: 'https://maps.app.goo.gl/rPcNU2ZzeAX9kFyN7',
       },
       {
         name: 'Hotel Paiquerê', rating: '4,6', reviews: 62,
@@ -73,9 +66,22 @@ const lodgingRightColumn: CityGuide[] = [
     city: 'Cruzeiro do Oeste',
     places: [
       {
+        name: 'Hotel da Gaúcha', rating: '3,7', reviews: 28,
+        address: 'Rua Peabirú, 834, Centro',
+        source: 'https://sulista.cc/cruzeiro-do-oeste/hoteis/',
+      },
+      {
         name: 'Hotel Londres', rating: '3,9', reviews: 191,
         address: 'Avenida Brasil, 1656, Centro',
         source: 'https://sulista.cc/cruzeiro-do-oeste/hoteis/',
+      },
+      {
+        name: 'Hotel Malybu', rating: '4,7', reviews: 94,
+        mapUrl: 'https://maps.app.goo.gl/vBoo1CzDdr2ugWaH8',
+      },
+      {
+        name: 'Hotel Veneza', rating: '4,5', reviews: 85,
+        mapUrl: 'https://maps.app.goo.gl/Td8Z1fpQwBNwtkVdA',
       },
       {
         name: 'Ramos Hotel', rating: '4,0', reviews: 14,
@@ -83,9 +89,8 @@ const lodgingRightColumn: CityGuide[] = [
         source: 'https://cnpj.biz/50098616000115',
       },
       {
-        name: 'Hotel da Gaúcha', rating: '3,7', reviews: 28,
-        address: 'Rua Peabirú, 834, Centro',
-        source: 'https://sulista.cc/cruzeiro-do-oeste/hoteis/',
+        name: 'Solar Hotel', rating: '3,9', reviews: 171,
+        mapUrl: 'https://maps.app.goo.gl/711x3nDZutszfTNz8',
       },
     ],
   },
@@ -242,13 +247,13 @@ function Directory({ id, title, subtitle, destinations, rightColumn }: Directory
       </h3>
       <ul className="space-y-3">
         {places.map((place) => {
-          const { name, rating, reviews, municipality = city } = place
-          const query = new URLSearchParams({ api: '1', query: `${place.mapName ?? name} ${municipality} PR` })
+          const { name, rating, reviews } = place
+          const query = new URLSearchParams({ api: '1', query: `${place.mapName ?? name} ${city} PR` })
           if (place.placeId) query.set('query_place_id', place.placeId)
           const url = place.airbnb ?? place.mapUrl ?? `https://www.google.com/maps/search/?${query}`
           const mapAction = place.mapUrl ? 'Ver no Google Maps' : 'Pesquisar no Google Maps'
           const action = place.airbnb ? 'Ver no Airbnb' : mapAction
-          const label = `${action} — ${name}, ${municipality}`
+          const label = `${action} — ${name}, ${city}`
 
           return (
             <li key={name} className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-3">
