@@ -9,7 +9,7 @@ import Gallery from "./Gallery"
 import Equip from "./Equip"
 import Contact from "./Contact"
 import Cta from "./Cta"
-import Info from "./Info"
+import Info, { Shops } from "./Info"
 import Footer from "./Footer"
 import AtractionsCulturals from "./Atractions-Culturals"
 
@@ -30,19 +30,22 @@ export default function GeoparqueLandingPage() {
        <Atractions/>
        {/* <AtractionsCulturals/> */}
 
-        {/* Atividades */}
-       <Activities/>
+        {/* Pesquisas */}
+        <Education/>
 
-        {/* Conservação e Educação */}
-       <Education/>
+        {/* Onde dormir e onde comer */}
+        <Info/>
 
-        {/* Galeria de Imagens */}
-       <Gallery/>
+        {/* O que fazer */}
+        <Activities/>
+
+        {/* Lojas */}
+        <Shops/>
+
+        {/* Galeria de imagens */}
+        <Gallery/>
 
        {/* <Equip/> */}
-
-        {/* Informações de Visitação */}
-       <Info/>
 
         {/* Contato */}
         <Contact/>
