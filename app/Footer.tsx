@@ -7,15 +7,15 @@ function Footer() {
     <footer className="w-full border-t bg-white py-8 md:py-12">
       <div className="container mx-auto px-4 md:px-6 flex flex-col gap-12">
         {/* Topo: Logo + descrição + menus */}
-        <div className="flex flex-col lg:flex-row lg:justify-between gap-8">
+        <div className="flex flex-col items-center gap-8 text-center">
 
           {/* Branding */}
-          <div className="max-w-sm space-y-4">
-            <div className="flex items-center gap-2">
+          <div className="w-full max-w-sm space-y-4">
+            <div className="flex flex-col items-center gap-2">
               <img
                 src="/images/logo.jpg"
                 alt="Logotipo Geoparque Caiuá"
-                className="h-32 w-auto"
+                className="h-auto max-h-32 w-auto max-w-full object-contain"
               />
               <span className="text-2xl font-bold text-emerald-800">
                 Geoparque Caiuá
@@ -28,7 +28,7 @@ function Footer() {
           </div>
 
           {/* Navegação */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+          <div className="grid w-full max-w-md grid-cols-3 gap-3 sm:gap-8">
             <div>
               <h4 className="text-sm font-semibold text-gray-700 mb-3">
                 Explorar
@@ -98,12 +98,12 @@ function Footer() {
         </div>
 
         {/* Rodapé: direitos + redes sociais */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t pt-6">
-          <p className="text-xs text-gray-500">
+        <div className="flex flex-col items-center gap-4 border-t pt-6 sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <p className="text-center text-xs text-gray-500 sm:text-left">
             &copy; {new Date().getFullYear()} Geoparque Caiuá. Todos os direitos
             reservados.
           </p>
-          <div className="flex space-x-4">
+          <div className="flex justify-center gap-4">
             <Link
               href="https://www.facebook.com/profile.php?id=61551064623617"
               className="text-gray-600 hover:text-emerald-600 transition-colors"
