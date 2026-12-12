@@ -65,14 +65,6 @@ function Footer() {
                 Visitação
               </h4>
               <ul className="space-y-2 text-gray-600">
-                <li>
-                  <Link
-                    href="#visitar"
-                    className="hover:text-emerald-600 transition-colors"
-                  >
-                    Horários
-                  </Link>
-                </li>
                
                 <li>
                   <Link
