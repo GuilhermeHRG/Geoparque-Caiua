@@ -13,6 +13,7 @@ type CityGuide = {
     address?: string
     source?: string
     mapName?: string
+    municipality?: string
     placeId?: string
     airbnb?: string
   }[]
@@ -28,12 +29,46 @@ const lodging: CityGuide[] = [
         source: 'https://www.solutudo.com.br/empresas/pr/at-piquiri/diversos/hotel-frison-22193372',
       },
       {
-        name: 'Pousada Monteiro', rating: '5,0', reviews: 3,
-        address: 'Próxima à Praça Ney Braga, a cerca de 100 m do Santuário São José.',
-        airbnb: 'https://www.airbnb.com.br/rooms/1369568468001934725',
+        name: 'Maxsula Hotel', rating: '4,1', reviews: 100,
+        address: 'Avenida Paraná, Perobal – PR',
+        municipality: 'Perobal',
+        mapUrl: 'https://maps.app.goo.gl/rPcNU2ZzeAX9kFyN7',
+      },
+      {
+        name: 'Hotel Paiquerê', rating: '4,6', reviews: 62,
+        address: 'Avenida Brasil, 1028, Centro',
+        mapUrl: 'https://maps.app.goo.gl/tEVD2yZxnSDdLfxD7',
       },
     ],
   },
+  {
+    city: 'Mariluz',
+    places: [
+      {
+        name: 'Hotel Master', rating: '3,8', reviews: 28,
+        address: 'Avenida Marília, 1729, Centro',
+        mapUrl: 'https://maps.app.goo.gl/ojnEmbvzYKUHzqh96',
+      },
+    ],
+  },
+  {
+    city: 'Tuneiras do Oeste',
+    places: [
+      {
+        name: 'Hotel Pouse Bem', rating: '5,0', reviews: 168,
+        address: 'Rua Londrina, 353, Centro',
+        source: 'https://www.estradanomade.com.br/hospedagem/pr/tuneiras-oeste/hotel-pouse-bem',
+      },
+      {
+        name: 'Tunas Hotel', rating: '4,8', reviews: 62,
+        address: 'Rua Paraná, 32',
+        mapUrl: 'https://maps.app.goo.gl/L3EXc2CLAoLsxvVRA',
+      },
+    ],
+  },
+]
+
+const lodgingRightColumn: CityGuide[] = [
   {
     city: 'Cruzeiro do Oeste',
     places: [
@@ -52,27 +87,6 @@ const lodging: CityGuide[] = [
         address: 'Rua Peabirú, 834, Centro',
         source: 'https://sulista.cc/cruzeiro-do-oeste/hoteis/',
       },
-    ],
-  },
-  {
-    city: 'Mariluz',
-    places: [
-      {
-        name: 'Hotel Mariluz', rating: '4,1', reviews: 288,
-        address: 'Avenida Marília, 1790, Centro',
-        source: 'https://www.tripadvisor.com.br/Hotel_Review-g5420471-d8080819-Reviews-Hotel_Mariluz-Mariluz_State_of_Parana.html',
-      },
-    ],
-  },
-  {
-    city: 'Tuneiras do Oeste',
-    places: [
-      {
-        name: 'Hotel Pouse Bem', rating: '5,0', reviews: 168,
-        address: 'Rua Londrina, 353, Centro',
-        source: 'https://www.estradanomade.com.br/hospedagem/pr/tuneiras-oeste/hotel-pouse-bem',
-      },
-      { name: 'Hotel Sol Nascente', rating: '4,2', reviews: 147 },
     ],
   },
 ]
@@ -216,9 +230,68 @@ type DirectoryProps = {
   title: string
   subtitle?: string
   destinations: CityGuide[]
+  rightColumn?: CityGuide[]
 }
 
-function Directory({ id, title, subtitle, destinations }: DirectoryProps) {
+function Directory({ id, title, subtitle, destinations, rightColumn }: DirectoryProps) {
+  const renderCards = (guides: CityGuide[]) => guides.map(({ city, places }) => (
+    <article key={city} className="rounded-2xl border border-stone-200 bg-stone-50/50 p-3 shadow-sm sm:p-5 lg:col-span-2 lg:only:col-start-2">
+      <h3 className="mb-4 flex items-center gap-2 text-lg font-bold uppercase text-orange-800 sm:text-xl">
+        <MapPin aria-hidden="true" className="size-6 shrink-0 text-orange-600" />
+        {city}
+      </h3>
+      <ul className="space-y-3">
+        {places.map((place) => {
+          const { name, rating, reviews, municipality = city } = place
+          const query = new URLSearchParams({ api: '1', query: `${place.mapName ?? name} ${municipality} PR` })
+          if (place.placeId) query.set('query_place_id', place.placeId)
+          const url = place.airbnb ?? place.mapUrl ?? `https://www.google.com/maps/search/?${query}`
+          const mapAction = place.mapUrl ? 'Ver no Google Maps' : 'Pesquisar no Google Maps'
+          const action = place.airbnb ? 'Ver no Airbnb' : mapAction
+          const label = `${action} — ${name}, ${municipality}`
+
+          return (
+            <li key={name} className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <h4 className="text-base font-bold leading-6">{name}</h4>
+                  {rating && reviews !== undefined && (
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm">
+                      <Star aria-hidden="true" className="size-4 fill-orange-500 text-orange-500" />
+                      <strong className="text-orange-700">{rating}/5</strong>
+                      <span className="text-xs text-slate-600">({reviews.toLocaleString('pt-BR')} avaliações)</span>
+                    </span>
+                  )}
+                </div>
+                {(place.address || !place.mapUrl) && (
+                  <p className="mt-1 text-sm leading-5 text-slate-600">
+                    {place.source ? (
+                      <a href={place.source} target="_blank" rel="noopener noreferrer" className="hover:underline" title="Consultar fonte do endereço">
+                        {place.address}
+                      </a>
+                    ) : place.address ?? (
+                      <span className="font-medium text-amber-800">Localização não confirmada neste município.</span>
+                    )}
+                  </p>
+                )}
+              </div>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-orange-800 transition-colors hover:bg-orange-100 focus-visible:outline-2 focus-visible:outline-orange-700"
+              >
+                <MapPin className="size-5" aria-hidden="true" />
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </article>
+  ))
+
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 bg-white px-4 py-16 text-slate-900 md:py-20">
       <div className="mx-auto max-w-6xl">
@@ -226,65 +299,16 @@ function Directory({ id, title, subtitle, destinations }: DirectoryProps) {
           {title}
         </h2>
         {subtitle && <p className="mt-2 text-center text-lg">{subtitle}</p>}
-        <div className="mt-9 grid gap-5 lg:grid-cols-4">
-          {destinations.map(({ city, places }) => (
-            <article key={city} className="rounded-2xl border border-stone-200 bg-stone-50/50 p-3 shadow-sm sm:p-5 lg:col-span-2 lg:only:col-start-2">
-              <h3 className="mb-4 flex items-center gap-2 text-lg font-bold uppercase text-orange-800 sm:text-xl">
-                <MapPin aria-hidden="true" className="size-6 shrink-0 text-orange-600" />
-                {city}
-              </h3>
-              <ul className="space-y-3">
-                {places.map((place) => {
-                  const { name, rating, reviews } = place
-                  const query = new URLSearchParams({ api: '1', query: `${place.mapName ?? name} ${city} PR` })
-                  if (place.placeId) query.set('query_place_id', place.placeId)
-                  const url = place.airbnb ?? place.mapUrl ?? `https://www.google.com/maps/search/?${query}`
-                  const mapAction = place.mapUrl ? 'Ver no Google Maps' : 'Pesquisar no Google Maps'
-                  const action = place.airbnb ? 'Ver no Airbnb' : mapAction
-                  const label = `${action} — ${name}, ${city}`
-
-                  return (
-                    <li key={name} className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-3">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                          <h4 className="text-base font-bold leading-6">{name}</h4>
-                          {rating && reviews !== undefined && (
-                            <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm">
-                              <Star aria-hidden="true" className="size-4 fill-orange-500 text-orange-500" />
-                              <strong className="text-orange-700">{rating}/5</strong>
-                              <span className="text-xs text-slate-600">({reviews.toLocaleString('pt-BR')} avaliações)</span>
-                            </span>
-                          )}
-                        </div>
-                        {(place.address || !place.mapUrl) && (
-                          <p className="mt-1 text-sm leading-5 text-slate-600">
-                            {place.source ? (
-                              <a href={place.source} target="_blank" rel="noopener noreferrer" className="hover:underline" title="Consultar fonte do endereço">
-                                {place.address}
-                              </a>
-                            ) : place.address ?? (
-                              <span className="font-medium text-amber-800">Localização não confirmada neste município.</span>
-                            )}
-                          </p>
-                        )}
-                      </div>
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={label}
-                        title={label}
-                        className="flex size-11 shrink-0 items-center justify-center rounded-full border border-orange-200 bg-orange-50 text-orange-800 transition-colors hover:bg-orange-100 focus-visible:outline-2 focus-visible:outline-orange-700"
-                      >
-                        <MapPin className="size-5" aria-hidden="true" />
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            </article>
-          ))}
-        </div>
+        {rightColumn ? (
+          <div className="mt-9 grid gap-5 lg:grid-cols-2">
+            <div className="flex flex-col gap-5">{renderCards(destinations)}</div>
+            <div className="flex flex-col gap-5">{renderCards(rightColumn)}</div>
+          </div>
+        ) : (
+          <div className="mt-9 grid gap-5 lg:grid-cols-4">
+            {renderCards(destinations)}
+          </div>
+        )}
       </div>
     </section>
   )
@@ -298,6 +322,7 @@ export default function Info() {
         title="Onde dormir?"
         subtitle="Hospedagens para sua visita ao território"
         destinations={lodging}
+        rightColumn={lodgingRightColumn}
       />
       <Directory
         id="onde-comer"
