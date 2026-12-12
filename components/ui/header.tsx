@@ -45,12 +45,6 @@ function Header() {
                         Equipe
                     </a> */}
                     <a
-                        href="#visitar"
-                        className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
-                    >
-                        Visitar
-                    </a>
-                    <a
                         href="#onde-dormir"
                         className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
                     >
