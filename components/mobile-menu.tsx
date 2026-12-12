@@ -40,12 +40,6 @@ export function MobileMenu() {
                     </a>
                     
                     <a
-                        href="#galeria"
-                        className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
-                    >
-                        Galeria
-                    </a>
-                    <a
                         href="#equipe"
                         className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition-colors"
                     >
