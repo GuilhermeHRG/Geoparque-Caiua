@@ -5,10 +5,10 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 const bannerPhotos = [
-  '/images/bannerHome.jpg',
-  '/images/dinossauro.jpg',
-  '/images/cachoeira.jpg',
-  '/images/colonia72.jpg',
+  '/images/banner-corredeira.svg',
+  '/images/banner-museu.svg',
+  '/images/banner-cachoeira.svg',
+  '/images/banner-colonia-72.svg',
 ]
 
 const rotationInterval = 6000
