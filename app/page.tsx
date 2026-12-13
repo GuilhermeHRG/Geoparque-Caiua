@@ -8,7 +8,6 @@ import Education from "./Education"
 import Gallery from "./Gallery"
 import Equip from "./Equip"
 import Contact from "./Contact"
-import Cta from "./Cta"
 import Info, { Shops } from "./Info"
 import Footer from "./Footer"
 import AtractionsCulturals from "./Atractions-Culturals"
@@ -49,9 +48,6 @@ export default function GeoparqueLandingPage() {
 
         {/* Contato */}
         <Contact/>
-
-        {/* CTA Final */}
-       <Cta/>
       </main>
 
       {/* Footer */}
