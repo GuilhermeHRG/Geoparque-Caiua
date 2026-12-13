@@ -5,15 +5,15 @@ import { Phone, Mail, MapPin } from 'lucide-react'
 export default function Contact() {
   const contactMethods = [
     {
-      icon: <Phone className="h-6 w-6 text-emerald-600" />,
+      icon: <Phone className="h-6 w-6 shrink-0" />,
       label: '(44) 3676-4754',
     },
     {
-      icon: <Mail className="h-6 w-6 text-emerald-600" />,
+      icon: <Mail className="h-6 w-6 shrink-0" />,
       label: 'geoparquecaiua@gmail.com',
     },
     {
-      icon: <MapPin className="h-6 w-6 text-emerald-600" />,
+      icon: <MapPin className="h-6 w-6 shrink-0" />,
       label: 'Rod. PR‑272, Km 18, Cruzeiro do Oeste ‑ PR',
     },
   ]
@@ -21,21 +21,21 @@ export default function Contact() {
   return (
     <section
       id="contato"
-      className="py-20 md:py-28 bg-white flex justify-center "
+      className="w-full bg-emerald-900 py-16 text-white md:py-24"
     >
-      <div className="w-full max-w-[92%]  px-4 md:px-6 text-center border border-gray-200 shadow-lg rounded-lg p-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-emerald-900 mb-2">
+      <div className="container mx-auto px-4 text-center md:px-6">
+        <h2 className="text-3xl md:text-4xl font-bold mb-2">
           Entre em Contato
         </h2>
-        <p className="text-gray-600 mb-8">
+        <p className="mb-8">
           Tem dúvidas, sugestões ou comentários? Fale conosco pelos canais abaixo.
         </p>
 
-        <div className="space-y-6 text-left">
+        <div className="mx-auto w-fit space-y-6 text-left">
           {contactMethods.map((m, i) => (
             <div key={i} className="flex items-center gap-4">
               {m.icon}
-              <span className="text-gray-700">{m.label}</span>
+              <span>{m.label}</span>
             </div>
           ))}
         </div>
