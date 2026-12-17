@@ -1,8 +1,10 @@
 // app/Contact.tsx
+import { translator, type LocalizedProps } from '@/lib/site-language'
 import React from 'react'
 import { Phone, Mail, MapPin } from 'lucide-react'
 
-export default function Contact() {
+export default function Contact({ locale }: LocalizedProps) {
+  const t = translator(locale)
   const contactMethods = [
     {
       icon: <Phone className="h-6 w-6 shrink-0" />,
@@ -25,10 +27,10 @@ export default function Contact() {
     >
       <div className="container mx-auto px-4 text-center md:px-6">
         <h2 className="text-3xl md:text-4xl font-bold mb-2">
-          Entre em Contato
+          {t("Entre em Contato")}
         </h2>
         <p className="mb-8">
-          Tem dúvidas, sugestões ou comentários? Fale conosco pelos canais abaixo.
+          {t("Tem dúvidas, sugestões ou comentários? Fale conosco pelos canais abaixo.")}
         </p>
 
         <div className="mx-auto w-fit space-y-6 text-left">
