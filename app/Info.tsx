@@ -1,3 +1,4 @@
+import { localeTags, translator, type LocalizedProps } from '@/lib/site-language'
 // app/Info.tsx
 import { MapPin, Star } from 'lucide-react'
 import Image from 'next/image'
@@ -239,9 +240,10 @@ type DirectoryProps = {
   subtitle?: string
   destinations: CityGuide[]
   rightColumn?: CityGuide[]
-}
+} & LocalizedProps
 
-function Directory({ id, title, subtitle, destinations, rightColumn }: DirectoryProps) {
+function Directory({ id, title, subtitle, destinations, rightColumn, locale }: DirectoryProps) {
+  const t = translator(locale)
   const renderCards = (guides: CityGuide[]) => guides.map(({ city, places }) => (
     <article key={city} className="rounded-2xl border border-stone-200 bg-stone-50/50 p-3 shadow-sm sm:p-5 lg:col-span-2 lg:only:col-start-2">
       <h3 className="mb-4 flex items-center gap-2 text-lg font-bold uppercase text-orange-800 sm:text-xl">
@@ -254,8 +256,8 @@ function Directory({ id, title, subtitle, destinations, rightColumn }: Directory
           const query = new URLSearchParams({ api: '1', query: `${place.mapName ?? name} ${city} PR` })
           if (place.placeId) query.set('query_place_id', place.placeId)
           const url = place.airbnb ?? place.mapUrl ?? `https://www.google.com/maps/search/?${query}`
-          const mapAction = place.mapUrl ? 'Ver no Google Maps' : 'Pesquisar no Google Maps'
-          const action = place.airbnb ? 'Ver no Airbnb' : mapAction
+          const mapAction = place.mapUrl ? t("Ver no Google Maps") : t("Pesquisar no Google Maps")
+          const action = place.airbnb ? t("Ver no Airbnb") : mapAction
           const label = `${action} — ${name}, ${city}`
 
           return (
@@ -266,19 +268,19 @@ function Directory({ id, title, subtitle, destinations, rightColumn }: Directory
                   {rating && reviews !== undefined && (
                     <span className="inline-flex items-center gap-1 whitespace-nowrap text-sm">
                       <Star aria-hidden="true" className="size-4 fill-orange-500 text-orange-500" />
-                      <strong className="text-orange-700">{rating}/5</strong>
-                      <span className="text-xs text-slate-600">({reviews.toLocaleString('pt-BR')} avaliações)</span>
+                      <strong className="text-orange-700">{locale === 'en' ? rating.replace(',', '.') : rating}/5</strong>
+                      <span className="text-xs text-slate-600">({reviews.toLocaleString(localeTags[locale])} {t('avaliações')})</span>
                     </span>
                   )}
                 </div>
                 {(place.address || !place.mapUrl) && (
                   <p className="mt-1 text-sm leading-5 text-slate-600">
                     {place.source ? (
-                      <a href={place.source} target="_blank" rel="noopener noreferrer" className="hover:underline" title="Consultar fonte do endereço">
+                      <a href={place.source} target="_blank" rel="noopener noreferrer" className="hover:underline" title={t("Consultar fonte do endereço")}>
                         {place.address}
                       </a>
                     ) : place.address ?? (
-                      <span className="font-medium text-amber-800">Localização não confirmada neste município.</span>
+                      <span className="font-medium text-amber-800">{t("Localização não confirmada neste município.")}</span>
                     )}
                   </p>
                 )}
@@ -322,26 +324,28 @@ function Directory({ id, title, subtitle, destinations, rightColumn }: Directory
   )
 }
 
-export default function Info() {
+export default function Info({ locale }: LocalizedProps) {
+  const t = translator(locale)
   return (
     <>
-      <Directory
+      <Directory locale={locale}
         id="onde-dormir"
-        title="Onde dormir?"
-        subtitle="Hospedagens para sua visita ao território"
+        title={t("Onde dormir?")}
+        subtitle={t("Hospedagens para sua visita ao território")}
         destinations={lodging}
         rightColumn={lodgingRightColumn}
       />
-      <Directory
+      <Directory locale={locale}
         id="onde-comer"
-        title="Onde comer?"
-        subtitle="Sabores para descobrir pelo território"
+        title={t("Onde comer?")}
+        subtitle={t("Sabores para descobrir pelo território")}
         destinations={dining}
       />
     </>
   )
 }
 
-export function Shops() {
-  return <Directory id="lojas" title="Lojas" destinations={shops} />
+export function Shops({ locale }: LocalizedProps) {
+  const t = translator(locale)
+  return <Directory locale={locale} id="lojas" title={t("Lojas")} destinations={shops} />
 }
