@@ -1,18 +1,18 @@
-import type { Metadata } from 'next'
+import { headers } from 'next/headers'
+import { isTranslatedLocale, localeTags } from '@/lib/site-language'
+import { siteMetadata } from './site-metadata'
 import './globals.css'
 
-export const metadata: Metadata = {
-  title: 'Geoparque Caiuá',
-  description: 'Turismo e conservação no Geoparque Caiuá – Cruzeiro do Oeste, Tuneiras do Oeste, Formosa do Oeste, Alto Piquiri e Mariluz',
-}
+export const metadata = siteMetadata('pt')
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const locale = (await headers()).get('x-site-locale') ?? ''
   return (
-    <html lang="pt-BR">
+    <html lang={isTranslatedLocale(locale) ? localeTags[locale] : localeTags.pt}>
       <body>{children}</body>
     </html>
   )
