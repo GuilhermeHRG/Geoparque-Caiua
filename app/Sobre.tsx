@@ -1,4 +1,5 @@
 // app/Sobre.tsx
+import { translator, type LocalizedProps } from '@/lib/site-language'
 import { ArrowRight, Leaf, MapPin, Mountain, Users } from 'lucide-react'
 import React from 'react'
 
@@ -23,7 +24,8 @@ const socialLinks = [
   }
 ]
 
-function Sobre() {
+function Sobre({ locale }: LocalizedProps) {
+  const t = translator(locale)
   return (
     <section
       id="sobre"
@@ -31,16 +33,16 @@ function Sobre() {
     >
       <div className="container px-4 md:px-6 flex flex-col items-center text-center">
         <h2 className="text-3xl font-bold tracking-tighter md:text-4xl text-emerald-900 mb-4">
-          Sobre o Geoparque Caiuá
+          {t("Sobre o Geoparque Caiuá")}
         </h2>
         <p className="max-w-2xl text-gray-700 mb-12">
-          O território do Geoparque Caiuá reúne cachoeiras, fósseis e paisagens marcantes do noroeste do Paraná. Seu objetivo é conservar esse patrimônio e incentivar a educação e o turismo na região.
+          {t("O território do Geoparque Caiuá reúne cachoeiras, fósseis e paisagens marcantes do noroeste do Paraná. Seu objetivo é conservar esse patrimônio e incentivar a educação e o turismo na região.")}
         </p>
         <div className="w-full max-w-2xl aspect-video mb-4">
           <iframe
             className="w-full h-full rounded-lg"
             src="https://www.youtube.com/embed/51wK_LU4hac?autoplay=1&mute=1"
-            title="Apresentação - História do Geoparque Caiuá"
+            title={t("Apresentação - História do Geoparque Caiuá")}
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -49,7 +51,7 @@ function Sobre() {
         </div>
 
         <div className="mb-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-          <span className="font-bold tracking-tight text-emerald-800">Conheça mais sobre nós!</span>
+          <span className="font-bold tracking-tight text-emerald-800">{t("Conheça mais sobre nós!")}</span>
           <div className="flex items-center">
             {socialLinks.map(({ name, href, icon, iconSize }) => (
               <a
@@ -57,7 +59,7 @@ function Sobre() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Geoparque Caiuá no ${name}`}
+                aria-label={t("Geoparque Caiuá no {name}", { name })}
                 className="grid size-10 place-items-center rounded-lg transition-colors hover:bg-stone-200 focus-visible:outline-emerald-700"
               >
                 <img src={icon} alt="" width={iconSize} height={iconSize} />
@@ -70,22 +72,22 @@ function Sobre() {
           {[
             {
               icon: <MapPin className="h-8 w-8 text-emerald-600" />,
-              title: 'Municípios',
+              title: t("Municípios"),
               value: '4',
             },
             {
               icon: <Mountain className="h-8 w-8 text-emerald-600" />,
-              title: 'Geossítios',
+              title: t("Geossítios"),
               value: '4',
             },
             {
               icon: <Leaf className="h-8 w-8  text-emerald-600" />,
-              title: 'Sítios de Geodiversidade',
+              title: t("Sítios de Geodiversidade"),
               value: '8',
             },
             {
               icon: <Users className="h-8 w-8 text-emerald-600" />,
-              title: 'Visitas Anuais',
+              title: t("Visitas Anuais"),
               value: '20K+',
             },
           ].map((stat, i) => (

@@ -1,11 +1,13 @@
 'use client'
 
+import { translator, type LocalizedProps } from '@/lib/site-language'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import React from 'react'
 
-function Gallery() {
+function Gallery({ locale }: LocalizedProps) {
+  const t = translator(locale)
   const fotos = [
     '/images/colonia72.jpg',
     '/images/bannerHome.jpg',
@@ -29,7 +31,7 @@ function Gallery() {
     >
       <div className="container px-4 md:px-6 text-center">
         <h2 className="text-3xl font-bold tracking-tighter md:text-4xl text-blue-900 mb-8">
-          Belezas do Geoparque
+          {t("Belezas do Geoparque")}
         </h2>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -46,7 +48,7 @@ function Gallery() {
             >
               <Image
                 src={src}
-                alt={`Foto ${i + 1} do Geoparque Caiuá`}
+                alt={t("Foto {number} do Geoparque Caiuá", { number: i + 1 })}
                 fill
                 className="object-cover transition-transform duration-300"
               />

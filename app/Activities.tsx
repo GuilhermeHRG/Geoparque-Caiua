@@ -1,4 +1,5 @@
 // app/Activities.tsx
+import { translator, type LocalizedProps } from '@/lib/site-language'
 import { Card } from '@/components/ui/card'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@radix-ui/react-tabs'
 import {
@@ -15,45 +16,46 @@ const atividadesData = {
   trilhas: [
     {
       icon: <MapPin className="h-8 w-8 text-yellow-600" />,
-      title: 'Trilha das Águas',
+      title: "Trilha das Águas",
       description:
-        'Caminhada por cursos d’água que mostram a ação da erosão.',
+        "Caminhada por cursos d’água que mostram a ação da erosão.",
     },
     {
       icon: <Mountain className="h-8 w-8 text-yellow-600" />,
-      title: 'Trilha Paleontológica',
-      description: 'Rota pelos principais pontos de fósseis do Parque.',
+      title: "Trilha Paleontológica",
+      description: "Rota pelos principais pontos de fósseis do Parque.",
     },
   ],
   oficinas: [
     {
       icon: <BookOpen className="h-8 w-8 text-yellow-600" />,
-      title: 'Oficina de Rochas',
-      description: 'Aprenda a identificar diferentes tipos de rochas.',
+      title: "Oficina de Rochas",
+      description: "Aprenda a identificar diferentes tipos de rochas.",
     },
     {
       icon: <Camera className="h-8 w-8 text-yellow-600" />,
-      title: 'Laboratório de Fósseis',
+      title: "Laboratório de Fósseis",
       description:
-        'Exercícios práticos com réplicas de fósseis mesozóicos.',
+        "Exercícios práticos com réplicas de fósseis mesozóicos.",
     },
   ],
   palestras: [
     {
       icon: <Users className="h-8 w-8 text-yellow-600" />,
-      title: 'Palestra de Paleontologia',
+      title: "Palestra de Paleontologia",
       description:
-        'Apresentação sobre fósseis e sua importância histórica.',
+        "Apresentação sobre fósseis e sua importância histórica.",
     },
     {
       icon: <Leaf className="h-8 w-8 text-yellow-600" />,
-      title: 'Seminário de Conservação',
-      description: 'Debate sobre práticas de preservação ambiental.',
+      title: "Seminário de Conservação",
+      description: "Debate sobre práticas de preservação ambiental.",
     },
   ],
-}
+} as const
 
-export default function Activities() {
+export default function Activities({ locale }: LocalizedProps) {
+  const t = translator(locale)
   return (
     <section
       id="atividades"
@@ -63,11 +65,10 @@ export default function Activities() {
         {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-yellow-900 mb-2">
-            O que Fazer no Geoparque
+            {t("O que Fazer no Geoparque")}
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Escolha entre trilhas incríveis, oficinas práticas e palestras
-            especializadas.
+            {t("Escolha entre trilhas incríveis, oficinas práticas e palestras especializadas.")}
           </p>
         </div>
 
@@ -89,10 +90,10 @@ export default function Activities() {
                   "
                 >
                   {tab === 'trilhas'
-                    ? 'Trilhas'
+                    ? t("Trilhas")
                     : tab === 'oficinas'
-                    ? 'Oficinas'
-                    : 'Palestras'}
+                    ? t("Oficinas")
+                    : t("Palestras")}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -113,9 +114,9 @@ export default function Activities() {
                   >
                     <div className="mb-4">{item.icon}</div>
                     <h3 className="text-xl font-semibold text-yellow-800 mb-2">
-                      {item.title}
+                      {t(item.title)}
                     </h3>
-                    <p className="text-gray-600">{item.description}</p>
+                    <p className="text-gray-600">{t(item.description)}</p>
                   </Card>
                 ))}
               </div>

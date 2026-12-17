@@ -1,5 +1,6 @@
 'use client'
 
+import { translator, type LocalizedProps } from '@/lib/site-language'
 import { Pause, Play } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
@@ -13,7 +14,8 @@ const bannerPhotos = [
 
 const rotationInterval = 6000
 
-function Banner() {
+function Banner({ locale }: LocalizedProps) {
+  const t = translator(locale)
   const [activePhoto, setActivePhoto] = useState(0)
   const [isPlaying, setIsPlaying] = useState(true)
 
@@ -60,7 +62,7 @@ function Banner() {
           <div className="relative w-full max-sm:w-[45dvh] max-sm:mr-6 md:w-[60%] lg:w-[72%]">
             <Image
               src="/images/logoBanner.png"
-              alt="Logotipo do Projeto Geoparque Caiuá"
+              alt={t("Logotipo do Projeto Geoparque Caiuá")}
               priority
               width={800}
               height={200}
@@ -68,12 +70,12 @@ function Banner() {
             />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white">
-            Bem‑vindo ao Geoparque Caiuá
+            {t("Bem‑vindo ao Geoparque Caiuá")}
           </h1>
         </div>
         <button
           type="button"
-          aria-label={isPlaying ? 'Pausar fotos do banner' : 'Retomar fotos do banner'}
+          aria-label={isPlaying ? t("Pausar fotos do banner") : t("Retomar fotos do banner")}
           onClick={() => setIsPlaying((playing) => !playing)}
           className="absolute bottom-5 right-5 z-30 grid size-11 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
