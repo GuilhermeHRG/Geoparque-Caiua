@@ -1,3 +1,4 @@
+import { translator, type LocalizedProps } from '@/lib/site-language'
 import { ArrowRight } from 'lucide-react'
 
 const topics = [
@@ -16,9 +17,10 @@ const topics = [
     description: 'Investigação dos registros de antigas dunas e dos processos naturais que moldam a região.',
     icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdHVsbyI+Cjx0aXRsZSBpZD0idGl0dWxvIj5QYWlzYWdlbSBjb20gbW9udGFuaGFzLCByaW8gc2ludW9zbyBlIHBpbmhlaXJvczwvdGl0bGU+CjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMTI4IiBmaWxsPSIjRkY1MDBBIi8+CjxnIGZpbGw9IiNGRkZGRkYiPgo8ZyBpZD0ibW9udGFuaGFzIj4KPHBhdGggZD0iTTc0IDcxIDg2IDU2UTkzIDQ3IDEwMCA1NkwxMTIgNzEgMTAyIDY5IDkzIDc2IDg0IDY5WiBNMzAgMTIxIDY3IDgwIDgyIDc4IDkzIDg3IDEwNSA3OCA5NSA5M1E4OCAxMDQgOTAgMTE1TDM0IDEyNVEyNSAxMjcgMzAgMTIxWiIvPgo8cGF0aCBkPSJNMTQyIDY0IDE1NyA0MlExNjQgMzIgMTcyIDQyTDE5MCA2NiAxNzUgNjMgMTY1IDcyIDE1MyA2MlogTTEwNSAxMDEgMTM1IDc0IDE1MiA3MiAxNjUgODMgMTc4IDczIDE5OCA3NyAyMjUgMTE0UTIzMCAxMjIgMjIwIDEyMUwyMTEgMTIwIDIwMSAxMDNRMTkzIDkwIDE4NSAxMDNMMTc3IDExN1ExNDMgMTExIDEwNSAxMTNROTYgMTEzIDEwNSAxMDFaIi8+CjwvZz4KPHBhdGggaWQ9InJpbyIgZD0iTTExMiAxMjJDNzYgMTQzIDIwMiAxNDggMjAyIDE5OVEyMDIgMjA0IDE5OCAyMDBDMTc2IDE1OSA1MyAxNTcgMTAxIDEyM1ExMDUgMTIwIDExMiAxMjJaIi8+CjxwYXRoIGlkPSJhZmx1ZW50ZSIgZD0iTTkzIDE1OEMxMTAgMTY0IDE3MiAxNzggMTQxIDIxN1ExMzYgMjIzIDEzNiAyMTZDMTQyIDE4NiAxMTQgMTc1IDg2IDE1OVE4MSAxNTUgODYgMTUzWiIvPgo8cGF0aCBpZD0icGluaGVpcm8iIGQ9Ik0tNC0zNlEwLTQzIDQtMzZMMTktMTFRMjItNiAxNi02SDEyTDI2IDE1UTMwIDIxIDIzIDIxSDZWMzZRNiA0MSAxIDQxSC0xUS02IDQxLTYgMzZWMjFILTIzUS0zMCAyMS0yNiAxNUwtMTItNkgtMTZRLTIyLTYtMTktMTFaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MSAxNjkpIHNjYWxlKC44OSkiLz4KPHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk0IDEzNikgc2NhbGUoLjg4KSB0cmFuc2xhdGUoLTE5NCAtMTM2KSIgZD0iTTE5MCAxMTBRMTkzIDEwNCAxOTcgMTEwTDIwOSAxMzBRMjEyIDEzNSAyMDcgMTM1SDIwNEwyMTYgMTUxUTIxOSAxNTYgMjEzIDE1NkgxOTlWMTY2UTE5OSAxNzAgMTk0IDE3MEgxOTNRMTg4IDE3MCAxODggMTY2VjE1NkgxNzRRMTY4IDE1NiAxNzEgMTUxTDE4MyAxMzVIMTgwUTE3NSAxMzUgMTc4IDEzMFoiLz4KPC9nPjwvc3ZnPgo=',
   },
-]
+] as const
 
-export default function Education() {
+export default function Education({ locale }: LocalizedProps) {
+  const t = translator(locale)
   return (
     <section
       id="conservacao"
@@ -52,22 +54,22 @@ export default function Education() {
       <div className="mx-auto grid max-w-[1536px] items-center gap-7 px-5 py-10 sm:px-10 lg:grid-cols-[40fr_56fr] lg:gap-[4%] lg:py-[clamp(32px,3.5vw,54px)] lg:pl-[9%] lg:pr-[6%] 2xl:px-12">
         <div>
           <p className="inline-block rounded-md bg-[#ef4c08] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] xl:text-xs">
-            Geoconservação e pesquisa
+            {t("Geoconservação e pesquisa")}
           </p>
           <h2 id="titulo-conservacao" className="my-2 text-[clamp(1.8rem,3vw,2.9rem)] font-extrabold leading-[1.04] tracking-[-0.025em]">
-            Cuidar do patrimônio, <br className="hidden lg:block" />
-            construir o futuro
+            {t("Cuidar do patrimônio,")} <br className="hidden lg:block" />
+            {t("construir o futuro")}
           </h2>
           <p className="text-sm leading-[1.45] lg:text-[clamp(0.8125rem,1.1vw,1rem)]">
-            Geoconservação é a conservação da geodiversidade por seus valores intrínsecos, ecológicos e patrimoniais. Busca prevenir ou minimizar sua degradação e manter os processos naturais de mudança, sem interferência humana que altere sua evolução.
+            {t("Geoconservação é a conservação da geodiversidade por seus valores intrínsecos, ecológicos e patrimoniais. Busca prevenir ou minimizar sua degradação e manter os processos naturais de mudança, sem interferência humana que altere sua evolução.")}
           </p>
           <ul className="mt-3 space-y-3 lg:max-w-[88%]">
             {topics.map(({ title, description, icon }) => (
-              <li key={title} className="flex items-start gap-3.5">
+              <li key={t(title)} className="flex items-start gap-3.5">
                 <img src={icon} alt="" className="size-11 shrink-0 xl:size-14" />
                 <div>
-                  <h3 className="text-sm font-semibold xl:text-base">{title}</h3>
-                  <p className="text-xs leading-snug xl:text-sm">{description}</p>
+                  <h3 className="text-sm font-semibold xl:text-base">{t(title)}</h3>
+                  <p className="text-xs leading-snug xl:text-sm">{t(description)}</p>
                 </div>
               </li>
             ))}
@@ -77,17 +79,17 @@ export default function Education() {
             disabled
             className="mt-5 inline-flex max-w-full cursor-not-allowed items-center gap-4 rounded-lg bg-[#f54d06] px-4 py-2.5 text-left text-xs font-semibold text-white xl:text-sm"
           >
-            Conheça as pesquisas realizadas no território
+            {t("Conheça as pesquisas realizadas no território")}
             <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
           </button>
         </div>
 
         <img
           src={excavationPhoto}
-          title="Foto: CENPALEO"
+          title={t("Foto: CENPALEO")}
           width={1017}
           height={567}
-          alt="Dois pesquisadores trabalham em uma escavação paleontológica em Cruzeiro do Oeste."
+          alt={t("Dois pesquisadores trabalham em uma escavação paleontológica em Cruzeiro do Oeste.")}
           className="h-auto w-full rounded-2xl"
           loading="lazy"
         />
