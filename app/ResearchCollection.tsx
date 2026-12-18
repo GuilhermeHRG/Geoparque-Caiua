@@ -25,8 +25,8 @@ export default function ResearchCollection({ locale }: LocalizedProps) {
           </div>
         </div>
       </header>
-      <main style={{ fontFamily: geoconservationFontFamily }}>
-        <div className="relative isolate overflow-hidden border-b border-[#aa401d] bg-[#792b14] text-[#fff9f2]">
+      <main>
+        <div className="relative isolate overflow-hidden border-b border-[#aa401d] bg-[#792b14] text-[#fff9f2]" style={{ fontFamily: geoconservationFontFamily }}>
           <GeoconservationBackdrop />
           <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
             <a href={homePath} className="inline-flex items-center gap-2 rounded text-sm font-semibold text-orange-100 hover:underline focus-visible:outline-white">
@@ -34,19 +34,18 @@ export default function ResearchCollection({ locale }: LocalizedProps) {
               {copy.back}
             </a>
             <h1 className="mt-4 text-[clamp(1.8rem,3vw,2.9rem)] font-extrabold leading-[1.04] tracking-[-0.025em]">{copy.title}</h1>
-            <p className="mt-4 max-w-2xl text-sm leading-[1.45] sm:text-base">{copy.description}</p>
           </div>
         </div>
         <div className="mx-auto max-w-5xl space-y-10 px-4 py-10 sm:px-6">
           {collections.map(({ id, label, studies }) => (
             <section key={id} aria-labelledby={id}>
-              <h2 id={id} className="mb-4 text-2xl font-bold tracking-tight text-orange-950">{label}</h2>
+              <h2 id={id} className="mb-4 text-2xl font-bold text-orange-800">{label}</h2>
               <ul className="overflow-hidden rounded-xl border border-[#792b14]/20 bg-white divide-y divide-[#792b14]/[.15]">
                 {studies.map((study) => (
                   <li key={study.file} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                     <div>
-                      <h3 lang={study.language} className="font-semibold text-[#512717]">{study.title}</h3>
-                      <p className="mt-1 text-sm text-stone-600">
+                      <h3 lang={study.language} className="text-xl font-bold text-orange-800 mb-2">{study.title}</h3>
+                      <p className="text-gray-600">
                         {study.authors} · <time dateTime={String(study.year)}>{study.year}</time>
                         {study.source && <> · <span lang={study.language}>{study.source}</span></>}
                       </p>
