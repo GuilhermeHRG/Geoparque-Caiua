@@ -6,4 +6,4 @@ export function middleware(request: NextRequest) {
   return NextResponse.next({ request: { headers } })
 }
 
-export const config = { matcher: ['/', '/en', '/es'] }
+export const config = { matcher: ['/', '/en', '/es', '/pesquisas', '/en/research', '/es/investigacion'] }
