@@ -1,14 +1,8 @@
 import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react'
 import { articles, proceedings, researchCopy, researchPaths } from '@/lib/research'
-import { localePath, localeTags, type Locale, type LocalizedProps } from '@/lib/site-language'
-
-const languages = {
-  pt: 'Português',
-  en: 'English',
-  es: 'Español',
-} as const
-
-const locales: Locale[] = ['pt', 'en', 'es']
+import { LanguageSwitcher } from '@/components/ui/language-switcher'
+import { localePath, type LocalizedProps } from '@/lib/site-language'
+import GeoconservationBackdrop, { geoconservationFontFamily } from './GeoconservationBackdrop'
 
 export default function ResearchCollection({ locale }: LocalizedProps) {
   const copy = researchCopy[locale]
@@ -19,49 +13,39 @@ export default function ResearchCollection({ locale }: LocalizedProps) {
   ]
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
-      <header className="border-b border-stone-200 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
-          <a href={homePath} className="rounded focus-visible:outline-orange-700" aria-label="Geoparque Caiuá">
-            <img src="/images/logo.png" alt="" className="w-24 rounded sm:w-32" />
+    <div className="min-h-screen bg-[#fffaf5] text-stone-900">
+      <header className="border-b border-[#792b14]/[.15] bg-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
+          <a href={homePath} className="flex min-w-0 items-center gap-2 rounded focus-visible:outline-orange-700">
+            <img src="/images/logo.png" alt="" className="w-20 shrink-0 rounded sm:w-32" />
+            <span className="text-sm font-bold leading-tight text-orange-800 sm:text-xl">Geoparque Caiuá</span>
           </a>
-          <nav aria-label={copy.language} className="flex items-center gap-1">
-            {locales.map((language) => (
-              <a
-                key={language}
-                href={researchPaths[language]}
-                hrefLang={localeTags[language]}
-                lang={localeTags[language]}
-                aria-label={languages[language]}
-                aria-current={language === locale ? 'page' : undefined}
-                className="grid h-11 min-w-11 place-items-center rounded-md px-2 text-xs font-semibold uppercase text-emerald-900 hover:bg-emerald-50 focus-visible:outline-emerald-800 aria-[current=page]:bg-emerald-100"
-              >
-                {language}
-              </a>
-            ))}
-          </nav>
+          <div className="shrink-0">
+            <LanguageSwitcher locale={locale} label={copy.language} paths={researchPaths} />
+          </div>
         </div>
       </header>
-      <main>
-        <div className="bg-[#782c16] text-white">
+      <main style={{ fontFamily: geoconservationFontFamily }}>
+        <div className="relative isolate overflow-hidden border-b border-[#aa401d] bg-[#792b14] text-[#fff9f2]">
+          <GeoconservationBackdrop />
           <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-            <a href={homePath} className="inline-flex items-center gap-2 rounded text-sm font-medium text-orange-100 hover:underline focus-visible:outline-white">
+            <a href={homePath} className="inline-flex items-center gap-2 rounded text-sm font-semibold text-orange-100 hover:underline focus-visible:outline-white">
               <ArrowLeft className="size-4" aria-hidden="true" />
               {copy.back}
             </a>
-            <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{copy.title}</h1>
-            <p className="mt-4 max-w-2xl text-orange-50">{copy.description}</p>
+            <h1 className="mt-4 text-[clamp(1.8rem,3vw,2.9rem)] font-extrabold leading-[1.04] tracking-[-0.025em]">{copy.title}</h1>
+            <p className="mt-4 max-w-2xl text-sm leading-[1.45] sm:text-base">{copy.description}</p>
           </div>
         </div>
         <div className="mx-auto max-w-5xl space-y-10 px-4 py-10 sm:px-6">
           {collections.map(({ id, label, studies }) => (
             <section key={id} aria-labelledby={id}>
               <h2 id={id} className="mb-4 text-2xl font-bold tracking-tight text-orange-950">{label}</h2>
-              <ul className="overflow-hidden rounded-xl border border-stone-200 bg-white divide-y divide-stone-200">
+              <ul className="overflow-hidden rounded-xl border border-[#792b14]/20 bg-white divide-y divide-[#792b14]/[.15]">
                 {studies.map((study) => (
                   <li key={study.file} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                     <div>
-                      <h3 lang={study.language} className="font-semibold text-stone-900">{study.title}</h3>
+                      <h3 lang={study.language} className="font-semibold text-[#512717]">{study.title}</h3>
                       <p className="mt-1 text-sm text-stone-600">
                         {study.authors} · <time dateTime={String(study.year)}>{study.year}</time>
                         {study.source && <> · <span lang={study.language}>{study.source}</span></>}
