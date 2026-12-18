@@ -1,4 +1,5 @@
 import { translator, type LocalizedProps } from '@/lib/site-language'
+import { researchPaths } from '@/lib/research'
 import { ArrowRight } from 'lucide-react'
 
 const topics = [
@@ -74,14 +75,13 @@ export default function Education({ locale }: LocalizedProps) {
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            disabled
-            className="mt-5 inline-flex max-w-full cursor-not-allowed items-center gap-4 rounded-lg bg-[#f54d06] px-4 py-2.5 text-left text-xs font-semibold text-white xl:text-sm"
+          <a
+            href={researchPaths[locale]}
+            className="mt-5 inline-flex min-h-11 max-w-full items-center gap-4 rounded-lg bg-[#c43d05] px-4 py-2.5 text-left text-xs font-semibold text-white transition-colors hover:bg-[#a93204] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:text-sm"
           >
             {t("Conheça as pesquisas realizadas no território")}
             <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-          </button>
+          </a>
         </div>
 
         <img
