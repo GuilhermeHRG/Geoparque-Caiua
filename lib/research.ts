@@ -8,7 +8,7 @@ export const researchPaths = {
 
 export const researchCopy = {
   pt: {
-    title: 'Pesquisas do Geoparque Caiuá',
+    title: 'Pesquisas no Geoparque Caiuá',
     description: 'Consulte os artigos e trabalhos apresentados em eventos sobre o Geoparque Caiuá e temas relacionados.',
     back: 'Voltar ao Geoparque', language: 'Idioma da página',
     article: 'Artigos científicos', proceedings: 'Trabalhos em eventos',
@@ -22,7 +22,7 @@ export const researchCopy = {
     read: 'Read PDF', newTab: 'opens in a new tab',
   },
   es: {
-    title: 'Investigaciones del Geoparque Caiuá',
+    title: 'Investigaciones en el Geoparque Caiuá',
     description: 'Consulta artículos y trabajos presentados en congresos sobre el Geoparque Caiuá y temas relacionados.',
     back: 'Volver al Geoparque', language: 'Idioma de la página',
     article: 'Artículos científicos', proceedings: 'Trabajos en congresos',
