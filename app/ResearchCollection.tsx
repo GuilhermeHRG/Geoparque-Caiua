@@ -68,7 +68,7 @@ export default function ResearchCollection({ locale }: LocalizedProps) {
                       </p>
                     </div>
                     <a
-                      href={`/pesquisas/${study.file}.pdf`}
+                      href={`/pesquisas/${encodeURIComponent(study.file)}`}
                       target="_blank"
                       rel="noopener"
                       className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-lg bg-orange-50 px-3 text-sm font-semibold text-orange-900 hover:bg-orange-100 focus-visible:outline-orange-700"
