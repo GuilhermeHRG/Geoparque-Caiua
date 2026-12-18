@@ -13,7 +13,7 @@ export default function ResearchCollection({ locale }: LocalizedProps) {
   ]
 
   return (
-    <div className="min-h-screen bg-[#fffaf5] text-stone-900">
+    <div className="min-h-screen bg-background text-stone-900">
       <header className="border-b border-[#792b14]/[.15] bg-white">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
           <a href={homePath} className="flex min-w-0 items-center gap-2 rounded focus-visible:outline-orange-700">
