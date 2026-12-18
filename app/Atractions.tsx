@@ -5,7 +5,10 @@ import { MapPin, Phone } from 'lucide-react'
 import Image from 'next/image'
 import React from 'react'
 
+type Municipality = 'Alto Piquiri' | 'Cruzeiro do Oeste' | 'Mariluz' | 'Tuneiras do Oeste'
+
 type Attraction = {
+  municipalities: Municipality[]
   title: Parameters<ReturnType<typeof translator>>[0]
   description: React.ReactNode
   image: string
@@ -18,12 +21,14 @@ function Atractions({ locale }: LocalizedProps) {
   const atracoes: Attraction[] = [
     {
       title: "Afloramento Dunas do Passado",
+      municipalities: ['Tuneiras do Oeste'],
       description:
         t("Afloramento de arenitos com estruturas sedimentares que preservam registros de antigas dunas, áreas interdunares e episódios de acumulação de água em um antigo ambiente desértico."),
       image: '/images/afloramento-dunas-do-passado.webp',
     },
     {
       title: 'Apertados do Piquiri',
+      municipalities: ['Alto Piquiri'],
       description:
         t("Trecho do Rio Piquiri que atravessa afloramentos de basalto, formando um estreitamento fluvial marcado por fraturas."),
       image: '/images/Apertados-do-piquiri.webp',
@@ -31,48 +36,56 @@ function Atractions({ locale }: LocalizedProps) {
     },
     {
       title: "Cachoeira da Pedreira",
+      municipalities: ['Tuneiras do Oeste'],
       description:
         t("Cachoeira de aproximadamente 2 metros de altura, com poço represado e leito sedimentar, cercada por basaltos maciços e vesiculares da Formação Paranapanema, recobertos parcialmente por líquens."),
       image: '/images/cachoeira-da-pedreira.webp',
     },
     {
       title: "Cachoeira do Tatara",
+      municipalities: ['Tuneiras do Oeste'],
       description:
         t("Cachoeira de aproximadamente 4 metros de altura, com queda dividida em dois fluxos por um obstáculo central, cercada por basaltos maciços, vesiculares e amigdaloides, com cavidades preenchidas por minerais e óxidos de ferro."),
       image: '/images/cachoeira-tatara.webp',
     },
     {
       title: "Cachoeira Fumagalli",
+      municipalities: ['Tuneiras do Oeste'],
       description:
         t("Cachoeira formada em arenitos quartzosos avermelhados da Formação Goio-Erê, com estratificações cruzadas que preservam registros de antigas dunas eólicas e ambientes úmidos interdunares."),
       image: '/images/cachoeira-fumagali.webp',
     },
     {
       title: "Cachoeira São Luiz",
+      municipalities: ['Mariluz'],
       description:
         t("Cachoeira desenvolvida sobre basaltos maciços e vesiculares da Formação Paranapanema, cujas diferentes texturas evidenciam a origem vulcânica das rochas."),
       image: '/images/cachoeira-sao-luis.webp',
     },
     {
       title: "Capela Bairro Cafeeiros",
+      municipalities: ['Cruzeiro do Oeste'],
       description:
         t("Construída em 1953 no bairro Cafeeiros, a Capela da Imaculada Conceição preserva sua arquitetura em madeira e é patrimônio histórico de Cruzeiro do Oeste. Referência do turismo religioso, a capela recebe celebrações, quermesses e o Acampamento no Limite com Cristo."),
       image: '/images/capela-dos-cafeeiros.webp',
     },
     {
       title: "Cascata do Pinhal",
+      municipalities: ['Alto Piquiri'],
       description:
         t("Cachoeira de aproximadamente 18 metros de altura, formada sobre basaltos maciços e vesiculares da Formação Paranapanema, com fraturas preenchidas por arenito e estruturas que condicionam sua evolução."),
       image: '/images/cachoeira-pinhal.webp',
     },
     {
       title: "Corredeira Pedro Lino",
+      municipalities: ['Tuneiras do Oeste'],
       description:
         t("Corredeira de aproximadamente 70 metros de largura, formada sobre basaltos maciços e vesiculares, com marmitas esculpidas pela abrasão da água e dos seixos e desnível controlado por estruturas geológicas."),
       image: '/images/corredeira%20pedro%20lino.webp',
     },
     {
       title: "Museu de Paleontologia",
+      municipalities: ['Cruzeiro do Oeste'],
       description: (
         <>
           {t("No Museu de Paleontologia de Cruzeiro do Oeste, você pode ver fósseis como do pterossauro")}{" "}
@@ -85,12 +98,14 @@ function Atractions({ locale }: LocalizedProps) {
     },
     {
       title: "Reserva Biológica dos Perobas",
+      municipalities: ['Tuneiras do Oeste'],
       description:
         t("Árvores imponentes dão nome à Reserva Biológica das Perobas, entre Cianorte e Tuneiras do Oeste. São 8.716 hectares de Mata Atlântica que guardam um pedaço da paisagem original do Paraná."),
       image: '/images/perobas.webp',
     },
     {
       title: "Salto Paiquerê",
+      municipalities: ['Mariluz', 'Alto Piquiri'],
       description:
         t("Cachoeira de aproximadamente 20 metros de altura e 100 metros de largura, formada sobre basaltos do Grupo Serra Geral, com fraturas, juntas e marmitas resultantes da erosão fluvial."),
       image: '/images/paiqueere.webp',
@@ -114,6 +129,10 @@ function Atractions({ locale }: LocalizedProps) {
             const displayName = t(atracao.title)
             return (
               <Card key={i} className="flex flex-col overflow-hidden">
+                <p className="flex min-h-10 items-center gap-2 border-b border-orange-100 bg-orange-50 px-4 py-2 text-sm font-semibold text-orange-900">
+                  <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                  {atracao.municipalities.join(' · ')}
+                </p>
                 <div className="relative h-48 w-full shrink-0">
                   <Image
                     src={atracao.image}
