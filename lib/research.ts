@@ -57,7 +57,7 @@ type Study = {
 
 export const articles: Study[] = [
   {
-    file: 'geoheritage-preliminary-inventory',
+    file: 'Menegassi et al 2025 - Geoheritage and preliminary inventory.pdf',
     title: 'Geoheritage and preliminary inventory: Initial approaches for developing the Caiuá Geopark Project',
     authors: 'Menegassi, Silva & Borba',
     year: 2025,
@@ -68,7 +68,7 @@ export const articles: Study[] = [
 
 export const proceedings: Study[] = [
   {
-    file: 'derrames-basalticos-deserto-caiua',
+    file: 'Menegassi et al 2026 - The Geological History of the Basaltic Flows and the Caiuá Desert.pdf',
     title: 'The Geological History of the Basaltic Flows and the Caiuá Desert in the Context of the Caiuá Geopark Project',
     authors: 'Menegassi et al.',
     year: 2026,
@@ -76,7 +76,7 @@ export const proceedings: Study[] = [
     source: 'Geomorphosites 2026',
   },
   {
-    file: 'geodiversidade-planejamento-conservacao',
+    file: 'Silva et al 2026 - Integrating Geodiversity into Conservation Planning.pdf',
     title: 'Integrating Geodiversity into Conservation Planning: A Case Study of the Brazilian Amazon Biome',
     authors: 'Silva et al.',
     year: 2026,
@@ -84,14 +84,14 @@ export const proceedings: Study[] = [
     source: '11th IAG International Conference on Geomorphology',
   },
   {
-    file: 'indices-geodiversidade-geoparques-brasil',
+    file: 'Silva et al 2026 - Mapeamento e análise dos índices de geodiversidade.pdf',
     title: 'Mapeamento e análise dos índices de geodiversidade dos Geoparques Mundiais da UNESCO no Brasil',
     authors: 'Silva et al.',
     year: 2026,
     language: 'pt-BR',
   },
   {
-    file: 'geodiversidade-biodiversidade',
+    file: 'Silva et al 2026 - The Interrelationship between Geodiversity and Biodiversity.pdf',
     title: 'The Interrelationship between Geodiversity and Biodiversity: A Didactic Approach in Paraná State Parks',
     authors: 'Silva et al.',
     year: 2026,
@@ -99,7 +99,7 @@ export const proceedings: Study[] = [
     source: '11th IAG International Conference on Geomorphology',
   },
   {
-    file: 'extensao-universitaria-comunidade',
+    file: 'Silva et al 2025 - Application of university extension to promote community engagement.pdf',
     title: 'Application of University Extension to Promote Community Engagement and Scientific Dissemination of the Caiuá Geopark Project',
     authors: 'Silva, Sander & Brumatti',
     year: 2025,
@@ -107,7 +107,7 @@ export const proceedings: Study[] = [
     source: '11th International Conference on UNESCO Global Geoparks',
   },
   {
-    file: 'projeto-geoparque-entre-fosseis-e-cachoeiras',
+    file: 'Menegassi et al 2025 - Caiuá Geopark Project - between fossils and waterfalls.pdf',
     title: 'Caiuá Geopark Project: Between Fossils and Waterfalls, a Story from the Cretaceous',
     authors: 'Menegassi, Silva & Salzer',
     year: 2025,
@@ -115,7 +115,7 @@ export const proceedings: Study[] = [
     source: '11th International Conference on UNESCO Global Geoparks',
   },
   {
-    file: 'geoprodutos-desenvolvimento-economico',
+    file: 'Pim et al 2025 - Geoproducts for Economic Development in the Caiuá Geopark Project.pdf',
     title: 'Geoproducts for Economic Development in the Caiuá Geopark Project',
     authors: 'Pim, Salzer & Silva',
     year: 2025,
@@ -123,7 +123,7 @@ export const proceedings: Study[] = [
     source: '11th International Conference on UNESCO Global Geoparks',
   },
   {
-    file: 'geopatrimonio-cataratas-iguacu-salto-paiquere',
+    file: 'Menegassi et al 2025 - Geopatrimônio e índices de geodiversidade.pdf',
     title: 'Geopatrimônio e Índices de Geodiversidade: análise comparativa entre as Cataratas do Iguaçu e o Salto Paiquerê',
     authors: 'Menegassi et al.',
     year: 2025,
@@ -131,28 +131,28 @@ export const proceedings: Study[] = [
     source: 'VII Simpósio Brasileiro de Patrimônio Geológico',
   },
   {
-    file: 'roteiro-geoturistico-preliminar',
+    file: 'Menegassi et al 2025 - Levantamento preliminar de roteiro geoturístico.pdf',
     title: 'Levantamento preliminar de roteiro geoturístico no território do Projeto Geoparque Caiuá – PR',
     authors: 'Menegassi et al.',
     year: 2025,
     language: 'pt-BR',
   },
   {
-    file: 'desafios-turismo-desenvolvimento',
+    file: 'Sant’Ana et al 2025 - Projeto Geoparque Caiuá - desafios e oportunidades para o turismo.pdf',
     title: 'Projeto Geoparque Caiuá: desafios e oportunidades para o turismo e o desenvolvimento sustentável do noroeste do Paraná',
     authors: 'Sant’Ana et al.',
     year: 2025,
     language: 'pt-BR',
   },
   {
-    file: 'mapeamento-interativo-atrativos-geoturisticos',
+    file: 'Zambon e Silva 2025 - Proposta de mapeamento interativo de atrativos geoturísticos.pdf',
     title: 'Proposta de mapeamento interativo de atrativos geoturísticos para valorização e divulgação do território no Projeto Geoparque Caiuá – PR',
     authors: 'Zambon & Silva',
     year: 2025,
     language: 'pt-BR',
   },
   {
-    file: 'analise-swot-desenvolvimento-local',
+    file: 'Reis et al 2025 - SWOT analysis for local development strategies.pdf',
     title: 'SWOT Analysis for Local Development Strategies in the Caiuá Geopark',
     authors: 'Reis et al.',
     year: 2025,
@@ -160,42 +160,42 @@ export const proceedings: Study[] = [
     source: '11th International Conference on UNESCO Global Geoparks',
   },
   {
-    file: 'descobertas-paleontologicas-desenvolvimento',
+    file: 'Sant’Ana et al 2024 - As descobertas paleontológicas como indutor de desenvolvimento territorial.pdf',
     title: 'As descobertas paleontológicas como indutor de desenvolvimento territorial: o exemplo do Geoparque Caiuá',
     authors: 'Sant’Ana et al.',
     year: 2024,
     language: 'pt-BR',
   },
   {
-    file: 'desenvolvimento-economico-geoturismo',
+    file: 'Pereira et al 2024 - Desenvolvimento econômico através do geoturismo.pdf',
     title: 'Desenvolvimento econômico através do geoturismo no município de Cruzeiro do Oeste (PR)',
     authors: 'Pereira et al.',
     year: 2024,
     language: 'pt-BR',
   },
   {
-    file: 'distribuicao-indices-geodiversidade',
+    file: 'Silva e Dantas 2024 - Distribuição dos índices de geodiversidade.pdf',
     title: 'Distribuição dos índices de geodiversidade no território do Projeto de Geoparque Caiuá',
     authors: 'Silva & Dantas',
     year: 2024,
     language: 'pt-BR',
   },
   {
-    file: 'geoturismo-sustentabilidade',
+    file: 'Menegassi et al 2024 - Geoturismo e sustentabilidade.pdf',
     title: 'Geoturismo e sustentabilidade: uma breve análise nos Objetivos de Desenvolvimento Sustentável da ONU para a Agenda de 2030',
     authors: 'Menegassi, Caraminan & Cruz',
     year: 2024,
     language: 'pt-BR',
   },
   {
-    file: 'inventariacao-preliminar-geossitios',
+    file: 'Menegassi e Silva 2024 - Inventariação preliminar de geossítios.pdf',
     title: 'Inventariação preliminar de geossítios como subsídio para o Projeto de Geoparque Caiuá (PR)',
     authors: 'Menegassi & Silva',
     year: 2024,
     language: 'pt-BR',
   },
   {
-    file: 'proposta-novo-geoparque',
+    file: 'Sant’Ana et al 2024 - Projeto Geoparque Caiuá - proposta de um novo geoparque.pdf',
     title: 'Projeto Geoparque Caiuá: proposta de um novo geoparque no noroeste do Paraná',
     authors: 'Sant’Ana et al.',
     year: 2024,
