@@ -129,8 +129,7 @@ function Atractions({ locale }: LocalizedProps) {
             const displayName = t(atracao.title)
             return (
               <Card key={i} className="flex flex-col overflow-hidden">
-                <p className="flex min-h-10 items-center gap-2 border-b border-orange-100 bg-orange-50 px-4 py-2 text-sm font-semibold text-orange-900">
-                  <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                <p className="px-4 py-2.5 text-center text-lg font-bold leading-6 text-orange-800">
                   {atracao.municipalities.join(' · ')}
                 </p>
                 <div className="relative h-48 w-full shrink-0">
